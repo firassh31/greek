@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d5eaf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Greek">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Greek step by step</title>
+<meta name="claude:search" content="A personal Greek language course with English and Arabic translations: a 30-day plan of daily lessons, the 24 letters with every way each one sounds next to other letters, letter pairs, reading rules and basic spoken dialogues. A speaker button beside every letter, word and sentence reads it aloud. Each day opens with a warm-up review of earlier lessons and ends with a session test at 90%; missed answers are studied, drilled and retested before the next day and, after a month, grammar unlock. Aegean blue and white, like a Greek alphabet primer or flashcard app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;800&family=GFS+Didot&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081a30);--ink:light-dark(#0f1b2d,#eef3fa);--mute:light-dark(#53627a,#a3b3c9);
+--sea:light-dark(#0d5eaf,#4f9be8);--seaF:#0d5eaf;--sea2:light-dark(#e6f0fb,#0f2a4a);--line:light-dark(#d5e1ef,#1f3a5e);
+--coral:light-dark(#d9452c,#ff7a5c);--card:light-dark(#ffffff,#0d2440);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:6px}
+h3{font-size:19px;font-weight:700}
+p{margin:.35em 0}
+a{color:var(--sea)}
+.lead{color:var(--mute);max-width:70ch}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.gk{font-family:"GFS Didot",Commissioner,serif}
+.ar{font-family:"Noto Sans Arabic",Tahoma,sans-serif;direction:rtl;text-align:right;display:block}
+.hideT .tr,.hideE .en,.hideA .ar{filter:blur(6px);transition:filter .2s}
+.hideT .peek:hover .tr,.hideE .peek:hover .en,.hideA .peek:hover .ar,.peek.show .tr,.peek.show .en,.peek.show .ar{filter:none}
+
+/* header */
+header{background:var(--seaF);color:#fff}
+header .band{padding-block:clamp(18px,3vw,32px) 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top p{color:#d8e8fa;margin:.5em 0 0;max-width:60ch}
+.meters{display:flex;gap:24px;flex-wrap:wrap}
+.meter{min-width:170px}
+.meter b{font-size:26px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.tools{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:12px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--coral)}
+.tools select{min-height:40px;border-radius:10px;border:0;padding:0 10px;font-size:16px;color:#0f1b2d;background:#fff}
+#voiceNote{display:none;background:var(--coral);color:#fff;padding:10px 14px;border-radius:10px;margin-top:10px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.lock{overflow:hidden}
+.appbar{position:sticky;top:0;z-index:20;background:var(--seaF);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.abIn{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{display:flex;gap:10px;align-items:center;flex:1}
+.logo{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;color:#0d5eaf;display:grid;place-items:center;font-size:22px;font-weight:700}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand small{display:block;font-size:13px;color:#d8e8fa}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.iconbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;padding:0}
+.iconbtn svg{width:22px;height:22px;fill:currentColor}
+.appbar .bar{max-width:1240px;margin:10px auto 0;height:4px;border-radius:2px}
+.appbar #voiceNote{max-width:1240px;margin:8px auto 0}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:700}
+.tabbar .ti{height:26px;display:grid;place-items:center;font-size:21px;line-height:1}
+.tabbar svg{width:24px;height:24px;fill:currentColor}
+.tabbar a[aria-current]{color:var(--sea);background:var(--sea2)}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(5,15,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheetIn{background:var(--bg);width:100%;max-width:640px;max-height:90%;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.full .sheetIn{height:100%;max-height:100%;border-radius:0}
+.shHd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sheet.full .shHd{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.shHd .iconbtn{background:var(--sea2);color:var(--ink)}
+.shB{overflow-y:auto;padding:16px;flex:1;overscroll-behavior:contain}
+@media(min-width:700px){.sheet{align-items:center}.sheetIn,.sheet.full .sheetIn{border-radius:22px;height:auto;max-height:92%}}
+.setlist{display:flex;flex-direction:column}
+.setlist .chk{justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;min-height:52px}
+.setlist select{min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 10px;font-size:16px;background:var(--card);color:var(--ink)}
+.play.big{min-height:52px;font-size:17px;padding:0 26px}
+.sesscard{border:2px solid var(--sea)}
+.gcard{display:block;text-decoration:none;color:var(--ink);background:var(--sea2);border-radius:18px;padding:16px 18px}
+.gcard span{font-weight:800;font-size:18px;display:flex;gap:6px;align-items:center}.gcard svg{width:18px;height:18px;fill:currentColor}
+.gcard small{display:block;color:var(--mute);font-size:14px}
+section[data-view]{display:none}section[data-view].on{display:block}
+
+/* speaker + items */
+.spk{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--sea2);color:var(--sea);display:inline-grid;place-items:center;padding:0}
+.spk svg{width:20px;height:20px;fill:currentColor}
+.spk.on,.play.on{background:var(--coral);color:#fff}
+.it{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.it .w{font-weight:700;font-size:20px}
+.it .tr{color:var(--sea);margin-inline-start:6px}
+.it .en{color:var(--mute);font-size:15px}
+.it .ar{color:var(--mute);font-size:15px}
+.mean{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--seaF);color:#fff;font-weight:700}
+.play svg{width:18px;height:18px;fill:currentColor}
+.pill{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.note{font-size:15px;color:var(--mute)}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+
+/* letter card */
+.lc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,26px)}
+.lh{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.glyph{display:flex;align-items:baseline;gap:.12em;font-size:clamp(80px,11vw,140px);line-height:.95;color:var(--sea)}
+.glyph small{font-size:.62em;color:var(--coral)}
+.nm{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+.nm span{color:var(--mute);font-weight:500}
+.snd{margin:12px 0;padding:12px 14px;background:var(--sea2);border-radius:14px}
+.snd b{font-size:18px}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--sea)}
+.vars{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:10px}
+.vars>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px;border-radius:14px;background:var(--sea2)}
+.vs{font-weight:800;color:#fff;background:var(--coral);border-radius:10px;padding:4px 10px;align-self:start;font-size:15px;white-space:nowrap}
+.vars p{margin:0}
+.vars .it{padding:4px 0}.vars .spk{background:var(--card)}[hidden]{display:none!important}
+
+/* letters view */
+.alpha{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:860px){.alpha{grid-template-columns:minmax(0,1fr)}}
+.pick{position:sticky;top:10px}
+@media(max-width:860px){.pick{position:static}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;text-align:center;min-height:84px}
+.tile .gk{font-size:32px;line-height:1;color:var(--sea);display:block}
+.tile span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tile[aria-pressed=true]{background:var(--seaF);border-color:var(--seaF)}
+.tile[aria-pressed=true] .gk,.tile[aria-pressed=true] span{color:#fff}
+.tile.done::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+
+/* combos & rules */
+.cgroup{margin-top:26px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px}
+.combo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.combo .hd{display:flex;gap:14px;align-items:center}
+.combo .c{font-size:44px;color:var(--sea);line-height:1}
+.combo .s{font-weight:700;font-size:18px}
+.combo .s em{font-style:normal;color:var(--coral)}
+.combo .d{font-size:14px;color:var(--mute)}
+.combo .exs{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:12px}
+.rule{background:var(--sea2);border-radius:18px;padding:18px}
+.rule .it .spk{background:var(--card)}
+
+/* talk */
+.talk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.talk{grid-template-columns:minmax(0,1fr)}}
+.lessons{display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){.lessons{flex-direction:row;overflow-x:auto}.lessons button{flex:none}}
+.lessons button{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:44px}
+.lessons button b{display:block}
+.lessons button span{font-size:14px;color:var(--mute)}
+.lessons button[aria-pressed=true]{background:var(--seaF);color:#fff;border-color:var(--seaF)}
+.lessons button[aria-pressed=true] span{color:#d8e8fa}
+.dlg{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.line{display:flex;gap:10px;align-items:flex-end;max-width:640px}
+.line.b{flex-direction:row-reverse;margin-left:auto}
+.who{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--seaF)}
+.line.b .who{background:var(--coral)}
+.bub{background:var(--sea2);border-radius:18px 18px 18px 4px;padding:10px 14px;flex:1;display:flex;gap:10px;align-items:flex-start}
+.line.b .bub{border-radius:18px 18px 4px 18px;background:var(--card);border:1px solid var(--line)}
+.bub .g{font-size:19px;font-weight:700;display:block}
+.bub .tr{color:var(--sea);display:block}
+.bub .en{color:var(--mute);font-size:15px;display:block}
+.bub .ar{color:var(--mute);font-size:15px}
+.bub .spk{background:var(--card)}
+.line.b .bub .spk{background:var(--sea2)}
+.vtable{width:100%;border-collapse:collapse;margin-top:8px}
+.vtable td,.vtable th{padding:8px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.vtable th{font-size:14px;color:var(--mute);font-weight:500}
+.vtable td:nth-child(2){font-weight:700;font-size:18px}
+.vtable td.ar{display:table-cell}
+
+/* quiz */
+.qcard{background:var(--seaF);color:#fff;border-radius:24px;padding:clamp(18px,3.5vw,34px);text-align:center}
+.qtop{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#d8e8fa;text-align:start}
+.qcard .big{font-size:clamp(60px,11vw,110px);line-height:1.1;margin:10px 0}
+.qcard .big.word{font-size:clamp(34px,6vw,56px);font-family:Commissioner,sans-serif;font-weight:800}
+.qcard .play{background:#fff;color:#0d5eaf}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opts button{min-height:56px;border-radius:14px;border:0;background:#fff;color:#0f1b2d;font-weight:700;padding:8px 10px;font-size:16px}
+.opts button .ar{text-align:center;font-weight:400;font-size:15px}
+.opts button.right{background:#5fd39a;color:#06301b}
+.opts button.wrong{background:#ff9b86;color:#3d0b02}
+.fb{min-height:28px;margin-top:12px;font-weight:700}
+.res{font-size:22px;font-weight:800;margin:10px 0}
+.res big{display:block;font-size:64px}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+@media(max-width:860px){.prac{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--sea2);border-radius:20px;padding:20px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.stat b{font-size:26px;color:var(--sea)}
+.mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.mini span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-family:"GFS Didot",serif;font-size:18px}
+.mini span.k{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* today */
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 3px 12px;max-width:820px;margin:0 auto 8px;scrollbar-width:none}
+.days button{flex:none;width:48px;scroll-snap-align:center;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;padding:0}
+.days button.pass{background:var(--ok);border-color:var(--ok);color:#fff}
+.days button.lock{opacity:.4;cursor:not-allowed}
+.days button[aria-pressed=true]{outline:3px solid var(--coral);outline-offset:1px}
+.weekl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.today{display:flex;flex-direction:column;gap:16px;max-width:820px;margin:0 auto}
+@media(max-width:960px){.today{grid-template-columns:minmax(0,1fr)}}
+.dayhd .num{color:var(--coral);font-weight:800}
+.dayhd .ar{font-size:17px;color:var(--mute);margin-top:4px}
+.learn{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 16px;flex-wrap:wrap}
+.steps li{flex:1;min-width:96px;padding:10px 12px;border-radius:12px;background:var(--sea2);font-size:14px;font-weight:700;color:var(--mute)}
+.steps li.now{background:var(--coral);color:#fff}.steps li.ok{background:var(--ok);color:#fff}.steps li.skip{opacity:.45}
+.wr{border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.wr p{margin:2px 0}.wr s{color:var(--coral)}
+.lockbox{background:var(--sea2);border-radius:22px;padding:24px}
+.lockbox li{margin:6px 0}
+.lockbox li.ok{color:var(--ok);font-weight:700}
+.minitiles{display:flex;flex-wrap:wrap;gap:6px}
+.minitiles a{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);text-decoration:none;font-family:"GFS Didot",serif;font-size:24px}
+footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="abIn">
+    <div class="brand"><span class="logo gk">Αα</span><div><b>Greek step by step</b><small>Day <span id="abDay">1</span> · <span id="dCount">0</span>/30 passed</small></div></div>
+    <span class="chip"><b id="mCount">0</b>/24 letters</span>
+    <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+  </div>
+  <div class="bar"><i id="dBar"></i></div><i id="mBar" hidden></i>
+  <div id="voiceNote"></div>
+</header>
+<div class="sheet" id="settings" hidden><div class="sheetIn" role="dialog" aria-label="Settings"><div class="shHd"><b>Settings</b><button class="iconbtn" data-close aria-label="Close">✕</button></div>
+  <div class="shB setlist">
+    <label class="chk">Slow voice <input type="checkbox" id="slow"></label>
+    <label class="chk">After the Greek, also read <select id="readMean"><option value="">Nothing</option><option value="en">English</option><option value="ar">Arabic</option></select></label>
+    <label class="chk">Hide Latin spelling <input type="checkbox" id="hideTr"></label>
+    <label class="chk">Hide English <input type="checkbox" id="hideEn"></label>
+    <label class="chk">Hide Arabic <input type="checkbox" id="hideAr"></label>
+    <p class="note">Hidden text is blurred; tap a line to show it.</p>
+    <a class="gcard" href="#grammar"><span>Grammar</span><small>Opens after Day 30 and all 24 letters mastered</small></a>
+  </div></div></div>
+<div class="sheet full" id="qsheet" hidden><div class="sheetIn" role="dialog" aria-labelledby="qsT"><div class="shHd"><b id="qsT"></b><button class="iconbtn" data-close aria-label="Close">✕</button></div><div class="shB" id="qsB"></div></div></div>
+<nav class="tabbar" aria-label="Sections">
+  <a href="#today"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 2v2H4v18h16V4h-3V2h-2v2H9V2H7zm-1 8h12v10H6V10zm2 2v3h3v-3H8z"/></svg></span>Today</a>
+  <a href="#letters"><span class="ti gk">Αα</span>Letters</a>
+  <a href="#sounds"><span class="ti gk">αι</span>Pairs</a>
+  <a href="#talk"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>Talk</a>
+  <a href="#practice"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span>Practice</a>
+</nav>
+
+<main>
+<section data-view="today" class="band"><div class="wrap">
+  <div class="days" id="days" aria-label="30 days"></div>
+  <div class="today">
+    <div class="lc sesscard" id="sess"></div>
+    <div class="dayhd" id="dayHd"></div>
+    <div class="learn" id="learn"></div>
+    <a class="gcard" href="#grammar"><span id="gNav">Grammar</span><small>Opens after Day 30 and all 24 letters mastered</small></a>
+    <p class="note">Week 1: the 24 letters · Weeks 2–3: letter pairs and reading · Weeks 3–4: first conversations · Last days: every sound, review, final test. Every day: warm-up → lesson → test at 90%.</p>
+  </div>
+</div></section>
+
+<section data-view="letters" class="band"><div class="wrap">
+  <div class="alpha">
+    <div class="pick">
+      <h2>The 24 letters</h2>
+      <p class="lead">Pick a letter to see every way it can sound, depending on the letters around it.</p>
+      <div class="groups" id="groups"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">A green dot means you got the letter right 3 times in a quiz. Keyboard: ← → move, space plays the word.</p>
+    </div>
+    <div id="focus"></div>
+  </div>
+</div></section>
+
+<section data-view="sounds" class="band"><div class="wrap">
+  <h2>Letter pairs that change the sound</h2>
+  <p class="lead">When two letters sit together they often make one new sound. Learn these and you can read almost any word.</p>
+  <div id="combos"></div>
+  <div class="cgroup"><h2>Reading rules</h2><div class="rules" id="rules"></div></div>
+</div></section>
+
+<section data-view="talk" class="band"><div class="wrap">
+  <h2>Basic conversations</h2>
+  <p class="lead">Press the speaker beside a line to hear it. To test yourself, hide the Latin spelling, English or Arabic at the top, then tap a line to show it again.</p>
+  <div class="talk">
+    <div class="lessons" id="lessons"></div>
+    <div id="talkBody"></div>
+  </div>
+</div></section>
+
+<section data-view="practice" class="band"><div class="wrap">
+  <h2>Practice</h2>
+  <p class="lead">Questions keep coming. Letters you have not mastered come up more often.</p>
+  <div class="groups" id="modes"></div>
+  <div class="prac">
+    <div id="pracQuiz"></div>
+    <div class="side">
+      <div class="stat"><span>Right this session</span><b id="sRight">0</b></div>
+      <div class="stat"><span>Asked this session</span><b id="sAsked">0</b></div>
+      <div class="stat"><span>Best streak</span><b id="sStreak">0</b></div>
+      <p class="note">Letters you have mastered:</p>
+      <div class="mini" id="mini"></div>
+      <div class="row"><button class="pill" id="reset">Reset all my progress</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="grammar" class="band"><div class="wrap" id="gramBody"></div></section>
+</main>
+
+<footer class="band"><div class="wrap">Pronunciation spellings are a simple guide to Modern Greek. Audio uses the voices installed on your device. Progress is saved in this browser only.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7z"/></svg>';
+const store={get(k,d){try{const v=localStorage.getItem('gk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gk_'+k,JSON.stringify(v))}catch(e){}}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* =============== DATA =============== */
+// [Upper, lower, name, name latin, sound, English guide, Arabic guide, word, latin, English, Arabic, vowel/consonant]
+const L=[
+ ['Α','α','Άλφα','alfa','a','“a” as in father','مثل الفتحة: «آ» قصيرة','αγάπη','agápi','love','حب','v'],
+ ['Β','β','Βήτα','vita','v','“v” as in van — never “b”','ڤ (v)، وليست باء أبداً','βιβλίο','vivlío','book','كتاب','c'],
+ ['Γ','γ','Γάμμα','ghama','gh / y','A soft throaty “gh” before a, o, u; “y” as in yes before e and i','مثل الغين لكن أخف قبل a o u، ويُلفظ «ي» قبل e و i','γάλα','ghála','milk','حليب','c'],
+ ['Δ','δ','Δέλτα','dhelta','dh','“th” as in this','مثل الذال تماماً','δέντρο','dhéndro','tree','شجرة','c'],
+ ['Ε','ε','Έψιλον','epsilon','e','“e” as in bed','«إِ» مفتوحة قصيرة، مثل e في bed','ελιά','elyá','olive','زيتونة','v'],
+ ['Ζ','ζ','Ζήτα','zita','z','“z” as in zoo','مثل الزاي','ζωή','zoí','life','حياة','c'],
+ ['Η','η','Ήτα','ita','i','“ee” as in see — looks like H but is a vowel','ياء طويلة «إي»، تشبه H لكنها حرف علة','ήλιος','ílios','sun','شمس','v'],
+ ['Θ','θ','Θήτα','thita','th','“th” as in think','مثل الثاء تماماً','θάλασσα','thálasa','sea','بحر','c'],
+ ['Ι','ι','Γιώτα','yota','i','“ee” as in see','ياء طويلة «إي»','ιστορία','istoría','history, story','تاريخ، قصة','v'],
+ ['Κ','κ','Κάππα','kapa','k','“k” as in kite, a little softer before e and i','مثل الكاف، ألين قبل e و i','καφές','kafés','coffee','قهوة','c'],
+ ['Λ','λ','Λάμδα','lamdha','l','“l” as in lemon','مثل اللام','λεμόνι','lemóni','lemon','ليمون','c'],
+ ['Μ','μ','Μι','mi','m','“m” as in mother','مثل الميم','μήλο','mílo','apple','تفاحة','c'],
+ ['Ν','ν','Νι','ni','n','“n” as in no — looks like v but is an n','مثل النون، تشبه v لكنها نون','νερό','neró','water','ماء','c'],
+ ['Ξ','ξ','Ξι','ksi','ks','“ks” as in box','«كس»','ξένος','ksénos','foreigner, guest','غريب، ضيف','c'],
+ ['Ο','ο','Όμικρον','omikron','o','“o” as in or, short and clean','«أو» قصيرة، مثل o في or','όνομα','ónoma','name','اسم','v'],
+ ['Π','π','Πι','pi','p','“p” as in pen, without a puff of air','پ (p)، وليست باء','πατάτα','patáta','potato','بطاطا','c'],
+ ['Ρ','ρ','Ρο','ro','r','A tapped “r” — looks like P but is an r','مثل الراء، تشبه P لكنها راء','ρόδι','ródhi','pomegranate','رمان','c'],
+ ['Σ','σ','Σίγμα','sighma','s','“s” as in sun. Written ς at the end of a word','مثل السين، وتُكتب ς في آخر الكلمة','σπίτι','spíti','house','بيت','c'],
+ ['Τ','τ','Ταυ','taf','t','“t” as in top, without a puff of air','مثل التاء','τυρί','tirí','cheese','جبنة','c'],
+ ['Υ','υ','Ύψιλον','ipsilon','i','“ee” as in see','ياء طويلة «إي»','ύπνος','ípnos','sleep','نوم','v'],
+ ['Φ','φ','Φι','fi','f','“f” as in friend','مثل الفاء','φίλος','fílos','friend','صديق','c'],
+ ['Χ','χ','Χι','hi','h','A throaty “h” like ch in loch; softer before e and i','مثل الخاء، وأخف قبل e و i','χέρι','héri','hand','يد','c'],
+ ['Ψ','ψ','Ψι','psi','ps','“ps” as in lips — both sounds, even at the start','«پس» (ps) حتى في أول الكلمة','ψωμί','psomí','bread','خبز','c'],
+ ['Ω','ω','Ωμέγα','omegha','o','“o” as in or — exactly like ο','«أو» مثل ο تماماً','ώρα','óra','hour, time','ساعة، وقت','v']
+].map(a=>({U:a[0],l:a[1],name:a[2],nameT:a[3],s:a[4],en:a[5],ar:a[6],w:{g:a[7],t:a[8],en:a[9],ar:a[10]},type:a[11]}));
+const LI=s=>[...s].map(c=>L.findIndex(x=>x.U===c));
+const W=(g,t,en,ar)=>({g,t,en,ar});
+
+// Every way each letter sounds: [sound, rule EN, rule AR, examples]
+const V={
+'Α':[['a','Its normal sound','صوتها العادي',[W('αγάπη','agápi','love','حب'),W('μάνα','mána','mum','أم')]],
+ ['e','In the pair αι','في الثنائي αι',[W('και','ke','and','و'),W('είμαι','íme','I am','أنا (أكون)')]],
+ ['av / af','In the pair αυ: “av” before vowels and β γ δ ζ λ μ ν ρ, “af” before θ κ ξ π σ τ φ χ ψ','في الثنائي αυ: «اڤ» قبل حروف العلة و β γ δ ζ λ μ ν ρ، و«اف» قبل θ κ ξ π σ τ φ χ ψ',[W('αύριο','ávrio','tomorrow','غداً'),W('αυτός','aftós','he, this one','هو، هذا')]],
+ ['a + i','A stress mark or two dots on the ι keep the letters apart','إذا كان على ι نبر أو نقطتان يُلفظ الحرفان منفصلين',[W('τσάι','tsái','tea','شاي'),W('καΐκι','kaíki','fishing boat','قارب صيد')]]],
+'Β':[['v','Always “v”, never “b”','دائماً ڤ وليست باء أبداً',[W('βιβλίο','vivlío','book','كتاب'),W('βάρκα','várka','boat','قارب')]]],
+'Γ':[['gh','Before α, ο, ω, ου and consonants: a soft غ','قبل α ο ω ου والحروف الساكنة: غين خفيفة',[W('γάλα','ghála','milk','حليب'),W('γράμμα','ghráma','letter','رسالة، حرف')]],
+ ['y','Before ε, η, ι, υ, αι, ει, οι: “y” as in yes','قبل ε η ι υ αι ει οι: تُلفظ ياء',[W('γεια','ya','hi','مرحباً'),W('γιαγιά','yayá','grandma','جدّة')]],
+ ['g','γκ at the start of a word: hard “g” as in go','γκ في أول الكلمة: g مثل الجيم المصرية',[W('γκαράζ','garáz','garage','مرآب')]],
+ ['ng','γγ, or γκ inside a word: “ng” as in finger','γγ، أو γκ في وسط الكلمة: «نغ»',[W('φεγγάρι','fengári','moon','قمر'),W('άγκυρα','ángira','anchor','مرساة')]],
+ ['n','In γχ the γ becomes an “n”','في γχ تُلفظ γ نوناً',[W('έλεγχος','élenhos','check, control','فحص، رقابة')]]],
+'Δ':[['dh','Always ذ — “th” as in this','دائماً ذال',[W('δέντρο','dhéndro','tree','شجرة'),W('δρόμος','dhrómos','road','طريق')]]],
+'Ε':[['e','Its normal sound','صوتها العادي',[W('ελιά','elyá','olive','زيتونة'),W('μέρα','méra','day','يوم')]],
+ ['i','In the pair ει: “ee”','في الثنائي ει: ياء طويلة',[W('είναι','íne','is','هو / هي'),W('ειρήνη','iríni','peace','سلام')]],
+ ['ev / ef','In the pair ευ: same rule as αυ','في الثنائي ευ: «إڤ» أو «إف» بنفس قاعدة αυ',[W('Ευρώπη','Evrópi','Europe','أوروبا'),W('ευχαριστώ','efharistó','thank you','شكراً')]]],
+'Ζ':[['z','Always “z”','دائماً زاي',[W('ζωή','zoí','life','حياة'),W('ζάχαρη','záhari','sugar','سكر')]],
+ ['dz','In the pair τζ','في الثنائي τζ: «دز»',[W('τζάμι','dzámi','window glass','زجاج النافذة')]]],
+'Η':[['i','Always “ee” — it never changes','دائماً ياء طويلة ولا يتغير',[W('ήλιος','ílios','sun','شمس'),W('η μέρα','i méra','the day','النهار، اليوم')]]],
+'Θ':[['th','Always ث — “th” as in think','دائماً ثاء',[W('θάλασσα','thálasa','sea','بحر'),W('θέλω','thélo','I want','أريد')]]],
+'Ι':[['i','Its normal sound: “ee”','صوتها العادي: ياء طويلة',[W('ιστορία','istoría','history, story','تاريخ، قصة')]],
+ ['y','After a consonant and before a vowel it glides: “ya”, “yo”','بعد حرف ساكن وقبل حرف علة تنزلق: «يا»، «يو»',[W('μια','mya','one (feminine)','واحدة'),W('παιδιά','pedhyá','children','أطفال')]],
+ ['ny / ly','After ν or λ it softens them, like Spanish ñ','بعد ν أو λ تُليّنهما: «ني»، «لي»',[W('χρόνια','hrónya','years','سنوات'),W('ελιά','elyá','olive','زيتونة')]],
+ ['in a pair','Inside αι (e), ει and οι (ee) it is not said alone','داخل αι و ει و οι لا تُلفظ وحدها',[W('και','ke','and','و'),W('οικογένεια','ikoyénia','family','عائلة')]],
+ ['on its own','With two dots (ϊ) it is always said separately','مع النقطتين (ϊ) تُلفظ وحدها دائماً',[W('καΐκι','kaíki','fishing boat','قارب صيد')]]],
+'Κ':[['k','Before α, ο, ου: “k” without a puff of air','قبل α ο ου: كاف بلا نفس',[W('καφές','kafés','coffee','قهوة')]],
+ ['ky','Before ε and ι sounds it is softer, close to “ky”','قبل ε و ι تصبح ألين، قريبة من «كي»',[W('κερί','kerí','candle','شمعة'),W('και','ke','and','و')]],
+ ['g','After ν — in γκ or when words join — it becomes “g”','بعد ν (في γκ أو عند اتصال الكلمات) تُلفظ g',[W('γκαράζ','garáz','garage','مرآب'),W('τον καφέ','ton gafé','the coffee (object)','القهوةَ')]]],
+'Λ':[['l','A clear “l”','لام عادية',[W('λεμόνι','lemóni','lemon','ليمون')]],
+ ['ly','Before ι + vowel it softens: “ly”','قبل ι + حرف علة تلين: «لي»',[W('ελιά','elyá','olive','زيتونة'),W('λιοντάρι','lyondári','lion','أسد')]]],
+'Μ':[['m','A normal “m”','ميم عادية',[W('μήλο','mílo','apple','تفاحة')]],
+ ['b','μπ at the start of a word: “b”','μπ في أول الكلمة: باء',[W('μπανάνα','banána','banana','موز'),W('μπύρα','bíra','beer','بيرة')]],
+ ['mb','μπ inside a word: “mb”','μπ في وسط الكلمة: «مب»',[W('λάμπα','lámba','lamp','مصباح')]]],
+'Ν':[['n','A normal “n” — it looks like v!','نون عادية، تشبه v!',[W('νερό','neró','water','ماء')]],
+ ['d','ντ at the start of a word: “d”','ντ في أول الكلمة: دال',[W('ντομάτα','domáta','tomato','طماطم، بندورة')]],
+ ['nd','ντ inside a word: “nd”','ντ في وسط الكلمة: «ند»',[W('πέντε','pénde','five','خمسة')]],
+ ['ny','Before ι + vowel: “ny”','قبل ι + حرف علة: «ني»',[W('χρόνια','hrónya','years','سنوات')]],
+ ['joins','A final ν joins the next word: before π it turns to “m” and the π turns to “b”','ν في آخر الكلمة تتصل بالتالية: قبل π تصبح ميماً و π تصبح باءً',[W('τον πατέρα','tom batéra','the father (object)','الأبَ'),W('την πόλη','tim bóli','the city (object)','المدينةَ')]]],
+'Ξ':[['ks','Always “ks”','دائماً «كس»',[W('ξένος','ksénos','foreigner, guest','غريب، ضيف'),W('έξι','éksi','six','ستة')]]],
+'Ο':[['o','Its normal sound','صوتها العادي',[W('όνομα','ónoma','name','اسم')]],
+ ['i','In the pair οι: “ee”','في الثنائي οι: ياء طويلة',[W('οικογένεια','ikoyénia','family','عائلة')]],
+ ['u','In the pair ου: “oo”, like و','في الثنائي ου: واو طويلة',[W('ουρανός','uranós','sky','سماء'),W('μουσική','musikí','music','موسيقى')]],
+ ['o + i','With two dots (οϊ) both letters are said','مع النقطتين (οϊ) يُلفظ الحرفان',[W('κοροϊδεύω','koroidhévo','I tease','أسخر من')]]],
+'Π':[['p','A normal “p” — like پ, not ب','پ وليست باء',[W('πατάτα','patáta','potato','بطاطا')]],
+ ['b / mb','In μπ: “b” at the start, “mb” inside a word','في μπ: باء في البداية، «مب» في الوسط',[W('μπύρα','bíra','beer','بيرة'),W('λάμπα','lámba','lamp','مصباح')]],
+ ['b','After a final ν on the word before: “b”','بعد ν في آخر الكلمة السابقة: باء',[W('τον πατέρα','tom batéra','the father (object)','الأبَ')]]],
+'Ρ':[['r','Always a tapped “r”, like ر — it looks like P!','دائماً راء، تشبه P!',[W('ρόδι','ródhi','pomegranate','رمان'),W('μέρα','méra','day','يوم')]]],
+'Σ':[['s','A normal “s”','سين عادية',[W('σπίτι','spíti','house','بيت')]],
+ ['ς','Same “s” sound, but written ς at the end of a word','نفس الصوت لكن تُكتب ς في آخر الكلمة',[W('ήλιος','ílios','sun','شمس'),W('φίλος','fílos','friend','صديق')]],
+ ['z','Before β, γ, δ, μ, ν, ρ, λ: “z”','قبل β γ δ μ ν ρ λ: زاي',[W('κόσμος','kózmos','world, people','عالم، ناس'),W('σβήνω','zvíno','I switch off','أُطفئ')]],
+ ['ts','In the pair τσ','في الثنائي τσ: «تس»',[W('τσάι','tsái','tea','شاي')]]],
+'Τ':[['t','A normal “t”, without a puff of air','تاء عادية بلا نفس',[W('τυρί','tirí','cheese','جبنة')]],
+ ['d / nd','In ντ: “d” at the start, “nd” inside a word','في ντ: دال في البداية، «ند» في الوسط',[W('ντομάτα','domáta','tomato','طماطم، بندورة'),W('πέντε','pénde','five','خمسة')]],
+ ['ts','In τσ','في τσ: «تس»',[W('τσάντα','tsánda','bag','حقيبة')]],
+ ['dz','In τζ','في τζ: «دز»',[W('τζατζίκι','dzadzíki','tzatziki','تزاتزيكي (لبن بالخيار)')]]],
+'Υ':[['i','Its normal sound: “ee”','صوتها العادي: ياء طويلة',[W('ύπνος','ípnos','sleep','نوم')]],
+ ['u','In ου: “oo”','في ου: واو طويلة',[W('ουρανός','uranós','sky','سماء')]],
+ ['v / f','In αυ and ευ it becomes “v” or “f”','في αυ و ευ تصبح ڤ أو ف',[W('αύριο','ávrio','tomorrow','غداً'),W('ευχαριστώ','efharistó','thank you','شكراً')]],
+ ['i (υι)','In the rare pair υι: “ee”','في الثنائي النادر υι: ياء',[W('υιοθεσία','iothesía','adoption','تبنّي')]]],
+'Φ':[['f','Always “f”, like ف','دائماً فاء',[W('φίλος','fílos','friend','صديق'),W('φως','fos','light','ضوء')]]],
+'Χ':[['h (خ)','Before α, ο, ου and consonants: like خ','قبل α ο ου والحروف الساكنة: خاء',[W('χαρά','hará','joy','فرح'),W('χρόνια','hrónya','years','سنوات')]],
+ ['hy','Before ε and ι sounds: softer, like h in huge','قبل ε و ι: أخف، بين الخاء والهاء',[W('χέρι','héri','hand','يد'),W('χιόνι','hyóni','snow','ثلج')]],
+ ['after γ','In γχ: “n” + χ','في γχ: نون + خاء',[W('έλεγχος','élenhos','check, control','فحص، رقابة')]]],
+'Ψ':[['ps','Always “ps”, even at the start of a word','دائماً «پس» حتى في أول الكلمة',[W('ψωμί','psomí','bread','خبز'),W('ψάρι','psári','fish','سمك')]]],
+'Ω':[['o','Always “o” — exactly like ο','دائماً «أو» مثل ο تماماً',[W('ώρα','óra','hour, time','ساعة، وقت'),W('ευχαριστώ','efharistó','thank you','شكراً')]]]
+};
+
+// Letter pairs: [pair, sound, EN, AR, examples]
+const COMBOS=[
+ {h:'Vowel pairs: one sound, not two',items:[
+  ['αι','e','Like ε: “e” in bed','مثل ε: «إِ»',[W('και','ke','and','و'),W('είμαι','íme','I am','أنا (أكون)')]],
+  ['ει','i','Like ι: “ee” in see','ياء طويلة',[W('είναι','íne','is','هو / هي'),W('ειρήνη','iríni','peace','سلام')]],
+  ['οι','i','Also “ee” in see','ياء طويلة أيضاً',[W('οικογένεια','ikoyénia','family','عائلة'),W('φοιτητής','fititís','student','طالب جامعي')]],
+  ['ου','u','“oo” as in food','واو طويلة',[W('ουρανός','uranós','sky','سماء'),W('μουσική','musikí','music','موسيقى')]],
+  ['υι','i (rare)','Rare; “ee” in see','نادر: ياء طويلة',[W('υιοθεσία','iothesía','adoption','تبنّي')]]]},
+ {h:'αυ and ευ: a vowel plus v or f',items:[
+  ['αυ','av / af','“av” before vowels and β γ δ ζ λ μ ν ρ; “af” before θ κ ξ π σ τ φ χ ψ','«اڤ» قبل حروف العلة والحروف المجهورة، «اف» قبل θ κ ξ π σ τ φ χ ψ',[W('αύριο','ávrio','tomorrow','غداً'),W('αυτός','aftós','he, this one','هو، هذا')]],
+  ['ευ','ev / ef','Same rule: “ev” or “ef”','نفس القاعدة: «إڤ» أو «إف»',[W('Ευρώπη','Evrópi','Europe','أوروبا'),W('ευχαριστώ','efharistó','thank you','شكراً')]]]},
+ {h:'Consonant pairs: b, d and g',items:[
+  ['μπ','b / mb','“b” at the start of a word, “mb” inside','باء في أول الكلمة، «مب» في وسطها',[W('μπανάνα','banána','banana','موز'),W('λάμπα','lámba','lamp','مصباح')]],
+  ['ντ','d / nd','“d” at the start, “nd” inside','دال في البداية، «ند» في الوسط',[W('ντομάτα','domáta','tomato','طماطم، بندورة'),W('πέντε','pénde','five','خمسة')]],
+  ['γκ','g / ng','“g” at the start, “ng” inside','g (كالجيم المصرية) في البداية، «نغ» في الوسط',[W('γκαράζ','garáz','garage','مرآب'),W('άγκυρα','ángira','anchor','مرساة')]],
+  ['γγ','ng','“ng” as in finger','«نغ»',[W('Αγγλία','Anglía','England','إنجلترا'),W('φεγγάρι','fengári','moon','قمر')]],
+  ['γχ','nh','“n” plus the throaty χ','نون + خاء',[W('έλεγχος','élenhos','check, control','فحص، رقابة')]],
+  ['τσ','ts','“ts” as in cats','«تس»',[W('τσάι','tsái','tea','شاي'),W('τσάντα','tsánda','bag','حقيبة')]],
+  ['τζ','dz','“dz”, or j in jam','«دز»، أو جيم',[W('τζάμι','dzámi','window glass','زجاج النافذة'),W('τζατζίκι','dzadzíki','tzatziki','تزاتزيكي')]]]},
+ {h:'Sounds that shift',items:[
+  ['γι / γε','y','γ before ι, ε, or an “ee” sound is a “y”','γ قبل e أو i تُلفظ ياء',[W('γιαγιά','yayá','grandma','جدّة'),W('γεια','ya','hi','مرحباً')]],
+  ['ια / ιο','ya / yo','After a consonant, ι often glides: “ya”, “yo”','بعد حرف ساكن تنزلق ι: «يا»، «يو»',[W('ποιος','pyos','who','مَن'),W('παιδιά','pedhyá','children','أطفال')]],
+  ['σμ / σβ','zm / zv','σ sounds like “z” before μ, β, γ, δ','σ تُلفظ زاياً قبل μ β γ δ',[W('κόσμος','kózmos','world, people','عالم، ناس'),W('σβήνω','zvíno','I switch off','أُطفئ')]]]}
+];
+const CALL=COMBOS.flatMap(g=>g.items);
+const CM=Object.fromEntries(CALL.map(c=>[c[0],c]));
+
+const RULES={
+ stress:['The stress mark ´ (τόνος)','Every word of two or more syllables has one stress mark showing the loud syllable. Moving it changes the meaning.','كل كلمة من مقطعين أو أكثر عليها علامة نبر تبيّن المقطع القوي، وتغييرها يغيّر المعنى.',[W('πότε','póte','when?','متى؟'),W('ποτέ','poté','never','أبداً')]],
+ all:['Read every letter','Apart from the pairs, Greek is read exactly as written: no silent letters.','ما عدا الثنائيات، تُقرأ اليونانية كما تُكتب تماماً: لا حروف صامتة.',[W('τηλέφωνο','tiléfono','telephone','هاتف'),W('πατάτα','patáta','potato','بطاطا')]],
+ q:['The question mark is ;','A Greek question ends with “;”, which looks like a semicolon.','علامة السؤال في اليونانية هي «;».',[W('Τι κάνεις;','Ti kánis?','How are you?','كيف حالك؟')]],
+ ee:['Five ways to write “ee”','η, ι, υ, ει, οι all sound “ee”. ο and ω both sound “o”. ε and αι both sound “e”.','خمس كتابات تُلفظ ياء طويلة: η ι υ ει οι. واثنتان «أو»: ο ω. واثنتان «إِ»: ε αι.',[W('ήλιος','ílios','sun','شمس'),W('οικογένεια','ikoyénia','family','عائلة')]],
+ bdg:['No letters for b, d, g','β is v, δ is dh, γ is gh or y. To write b, d and g, Greek uses μπ, ντ, γκ.','لا حروف للباء والدال وg: تُكتب μπ و ντ و γκ.',[W('μπύρα','bíra','beer','بيرة'),W('ντους','dus','shower','دُش')]],
+ dots:['The two dots ¨ (διαλυτικά)','Two dots over ι or υ break a pair apart, so each letter is said on its own.','النقطتان فوق ι أو υ تفصلان الثنائي فيُلفظ كل حرف وحده.',[W('καΐκι','kaíki','fishing boat','قارب صيد'),W('κοροϊδεύω','koroidhévo','I tease','أسخر من')]],
+ join:['Words join together','A final ν on τον, την, δεν joins the next word: π→b, τ→d, κ→g.','ν في آخر τον و την و δεν تتصل بالكلمة التالية: π تصبح باء، τ دال، κ تصبح g.',[W('τον πατέρα','tom batéra','the father (object)','الأبَ'),W('τον καφέ','ton gafé','the coffee (object)','القهوةَ'),W('δεν τρώω','dhen dróo','I don’t eat','لا آكل')]]
+};
+
+// Dialogues: [speaker, Greek, latin, English, Arabic]
+const LESSONS=[
+ {id:'hello',t:'Saying hello',s:'Γεια σου, τι κάνεις;',note:'Γεια σου is for one friend; Γεια σας is polite or for several people.',noteAr:'«Γεια σου» لصديق واحد، و«Γεια σας» للاحترام أو لعدة أشخاص.',
+  d:[['A','Γεια σου, Νίκο!','Ya su, Níko!','Hi, Nikos!','مرحباً يا نيكوس!'],['B','Γεια σου, Άννα! Τι κάνεις;','Ya su, Ána! Ti kánis?','Hi, Anna! How are you?','مرحباً يا آنا! كيف حالك؟'],['A','Καλά, ευχαριστώ. Εσύ;','Kalá, efharistó. Esí?','Fine, thanks. You?','بخير، شكراً. وأنت؟'],['B','Πολύ καλά!','Polí kalá!','Very well!','بخير جداً!'],['A','Τα λέμε αύριο!','Ta léme ávrio!','See you tomorrow!','أراك غداً!'],['B','Γεια, καλή σου μέρα!','Ya, kalí su méra!','Bye, have a good day!','مع السلامة، نهارك سعيد!']],
+  v:[W('Καλημέρα','Kaliméra','Good morning','صباح الخير'),W('Καλησπέρα','Kalispéra','Good evening','مساء الخير'),W('Καληνύχτα','Kaliníhta','Good night','تصبح على خير'),W('Γεια σας','Ya sas','Hello / bye (polite)','مرحباً / مع السلامة (للاحترام)'),W('Αντίο','Andío','Goodbye','وداعاً'),W('Τα λέμε','Ta léme','See you','إلى اللقاء')]},
+ {id:'names',t:'Meeting someone',s:'Πώς σε λένε;',note:'Χάρηκα literally means “I was glad” — the usual “nice to meet you”.',noteAr:'«Χάρηκα» معناها حرفياً «فرحت»، وتُقال بمعنى «تشرفت».',
+  d:[['A','Γεια σας! Πώς σας λένε;','Ya sas! Pos sas léne?','Hello! What is your name? (polite)','مرحباً! ما اسم حضرتك؟'],['B','Με λένε Άννα. Εσάς;','Me léne Ána. Esás?','My name is Anna. And you?','اسمي آنا. وأنت؟'],['A','Με λένε Νίκο. Από πού είστε;','Me léne Níko. Apó pu íste?','My name is Nikos. Where are you from?','اسمي نيكوس. من أين أنت؟'],['B','Είμαι από την Ελλάδα. Εσείς;','Íme apó tin Eládha. Esís?','I am from Greece. And you?','أنا من اليونان. وأنت؟'],['A','Είμαι από την Αγγλία.','Íme apó tin Anglía.','I am from England.','أنا من إنجلترا.'],['B','Χάρηκα πολύ!','Hárika polí!','Very nice to meet you!','تشرفت بمعرفتك جداً!'],['A','Κι εγώ!','Ki eghó!','Me too!','وأنا أيضاً!']],
+  v:[W('Με λένε…','Me léne…','My name is…','اسمي…'),W('Είμαι από…','Íme apó…','I am from…','أنا من…'),W('Χάρηκα','Hárika','Nice to meet you','تشرفت'),W('εγώ','eghó','I','أنا'),W('εσύ','esí','you (friend)','أنت'),W('εσείς','esís','you (polite, plural)','حضرتك / أنتم')]},
+ {id:'polite',t:'Polite survival words',s:'Παρακαλώ, ευχαριστώ',note:'Careful: Ναι sounds like “ne” but means yes! Παρακαλώ means both “please” and “you’re welcome”.',noteAr:'انتبه: «Ναι» تُلفظ «ني» ومعناها نعم! و«Παρακαλώ» تعني «من فضلك» و«عفواً».',
+  d:[['A','Συγγνώμη, μιλάτε αγγλικά;','Signómi, miláte angliká?','Excuse me, do you speak English?','عفواً، هل تتكلم الإنجليزية؟'],['B','Λίγο. Λίγα αγγλικά.','Lígho. Lígha angliká.','A little. A little English.','قليلاً. إنجليزية قليلة.'],['A','Δεν καταλαβαίνω καλά ελληνικά.','Dhen katalavéno kalá eliniká.','I don’t understand Greek well.','لا أفهم اليونانية جيداً.'],['B','Κανένα πρόβλημα!','Kanéna próvlima!','No problem!','لا مشكلة!'],['A','Μπορείτε να μιλάτε πιο αργά, παρακαλώ;','Boríte na miláte pyo arghá, parakaló?','Can you speak more slowly, please?','هل يمكنك أن تتكلم ببطء أكثر، من فضلك؟'],['B','Βεβαίως!','Vevéos!','Of course!','طبعاً!'],['A','Ευχαριστώ πολύ!','Efharistó polí!','Thank you very much!','شكراً جزيلاً!'],['B','Παρακαλώ!','Parakaló!','You’re welcome!','عفواً!']],
+  v:[W('Ναι','Ne','Yes','نعم'),W('Όχι','Óhi','No','لا'),W('Παρακαλώ','Parakaló','Please / you’re welcome','من فضلك / عفواً'),W('Ευχαριστώ','Efharistó','Thank you','شكراً'),W('Συγγνώμη','Signómi','Sorry / excuse me','آسف / عفواً'),W('Τι σημαίνει αυτό;','Ti siméni aftó?','What does this mean?','ماذا يعني هذا؟'),W('Πού είναι η τουαλέτα;','Pu íne i tualéta?','Where is the toilet?','أين الحمّام؟')]},
+ {id:'numbers',t:'Numbers 1 to 10',s:'ένα, δύο, τρία…',note:'Listen for the pairs: πέντε has ντ = “nd”, εννιά has a gliding ι.',noteAr:'انتبه للثنائيات: في πέντε تُلفظ ντ «ند»، وفي εννιά تنزلق ι.',
+  d:[['A','Πόσα χρόνια είσαι;','Pósa hrónya íse?','How old are you?','كم عمرك؟'],['B','Είμαι είκοσι πέντε. Εσύ;','Íme íkosi pénde. Esí?','I am twenty-five. You?','عمري خمسة وعشرون. وأنت؟'],['A','Τριάντα. Τι ώρα είναι;','Triánda. Ti óra íne?','Thirty. What time is it?','ثلاثون. كم الساعة؟'],['B','Είναι δέκα.','Íne dhéka.','It is ten o’clock.','الساعة العاشرة.']],
+  v:[W('ένα','éna','1','واحد'),W('δύο','dhío','2','اثنان'),W('τρία','tría','3','ثلاثة'),W('τέσσερα','tésera','4','أربعة'),W('πέντε','pénde','5','خمسة'),W('έξι','éksi','6','ستة'),W('εφτά','eftá','7','سبعة'),W('οχτώ','ohtó','8','ثمانية'),W('εννιά','enyá','9','تسعة'),W('δέκα','dhéka','10','عشرة')]},
+ {id:'cafe',t:'At the café',s:'Έναν καφέ, παρακαλώ',note:'Greek coffee comes σκέτο (no sugar), μέτριο (medium) or γλυκό (sweet).',noteAr:'القهوة اليونانية: σκέτο سادة، μέτριο وسط، γλυκό حلوة.',
+  d:[['A','Καλημέρα! Τι θα πάρετε;','Kaliméra! Ti tha párete?','Good morning! What will you have?','صباح الخير! ماذا تطلب؟'],['B','Έναν ελληνικό καφέ, παρακαλώ.','Énan elinikó kafé, parakaló.','A Greek coffee, please.','قهوة يونانية، من فضلك.'],['A','Σκέτο, μέτριο ή γλυκό;','Skéto, métrio i ghlikó?','No sugar, medium or sweet?','سادة، وسط أم حلوة؟'],['B','Μέτριο. Και ένα νερό.','Métrio. Ke éna neró.','Medium. And a water.','وسط. وماء.'],['A','Αμέσως!','Amésos!','Right away!','حالاً!'],['B','Πόσο κάνει;','Póso káni?','How much is it?','بكم؟'],['A','Τρία ευρώ.','Tría evró.','Three euros.','ثلاثة يورو.'],['B','Ορίστε. Ευχαριστώ!','Oríste. Efharistó!','Here you are. Thank you!','تفضّل. شكراً!']],
+  v:[W('καφές','kafés','coffee','قهوة'),W('τσάι','tsái','tea','شاي'),W('νερό','neró','water','ماء'),W('ο λογαριασμός','o loghariazmós','the bill','الحساب'),W('Θα ήθελα…','Tha íthela…','I would like…','أودّ…'),W('Πόσο κάνει;','Póso káni?','How much is it?','بكم؟'),W('Ορίστε','Oríste','Here you are','تفضّل')]},
+ {id:'market',t:'At the market',s:'Πόσο κάνουν;',note:'Ένα κιλό = one kilo. Μισό κιλό = half a kilo.',noteAr:'Ένα κιλό = كيلو واحد. Μισό κιλό = نصف كيلو.',
+  d:[['A','Καλησπέρα! Τι θέλετε;','Kalispéra! Ti thélete?','Good evening! What would you like?','مساء الخير! ماذا تريد؟'],['B','Πόσο κάνουν οι ντομάτες;','Póso kánun i domátes?','How much are the tomatoes?','بكم الطماطم؟'],['A','Δύο ευρώ το κιλό.','Dhío evró to kiló.','Two euros a kilo.','يوروان للكيلو.'],['B','Ένα κιλό, παρακαλώ. Και μισό κιλό ελιές.','Éna kiló, parakaló. Ke misó kiló elyés.','One kilo, please. And half a kilo of olives.','كيلو واحد من فضلك. ونصف كيلو زيتون.'],['A','Τίποτε άλλο;','Típote álo?','Anything else?','شيء آخر؟'],['B','Όχι, αυτά. Ευχαριστώ!','Óhi, aftá. Efharistó!','No, that’s all. Thanks!','لا، هذا كل شيء. شكراً!']],
+  v:[W('ντομάτες','domátes','tomatoes','طماطم، بندورة'),W('ελιές','elyés','olives','زيتون'),W('ψωμί','psomí','bread','خبز'),W('τυρί','tirí','cheese','جبنة'),W('φρούτα','frúta','fruit','فواكه'),W('Τίποτε άλλο;','Típote álo?','Anything else?','شيء آخر؟')]}
+];
+const LM=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const ALLL=LI('ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
+
+// 30 days: [title, goal EN, goal AR, spec]
+const DAYS=[
+ ['Your first six letters','Α, Ε, Ο are vowels. Κ, Τ, Μ look and sound like English.','حروف العلة Α Ε Ο، وحروف تشبه الإنجليزية: Κ Τ Μ.',{L:LI('ΑΕΟΚΤΜ')}],
+ ['Ι, Ν, Ζ, Λ','Ι says “ee”. Ν looks like v but is n.','Ι تُلفظ «إي». و Ν تشبه v لكنها نون.',{L:LI('ΙΝΖΛ')}],
+ ['The other “ee” and “o”','Η and Υ also say “ee”; Ω says “o”, just like Ο.','Η و Υ أيضاً «إي»، و Ω تُلفظ «أو» مثل Ο.',{L:LI('ΗΥΩ')}],
+ ['Π, Ρ, Σ','Ρ looks like P but is r. Π is p. Σ becomes ς at the end of a word.','Ρ تشبه P لكنها راء، و Π هي p، و Σ تُكتب ς في آخر الكلمة.',{L:LI('ΠΡΣ')}],
+ ['Sounds Arabic already has: Β, Δ, Θ','Β = ڤ, Δ = ذ, Θ = ث. Arabic speakers have an advantage here.','Β = ڤ، Δ = ذ، Θ = ث. هنا العربية تساعدك كثيراً.',{L:LI('ΒΔΘ')}],
+ ['Γ and Χ: غ and خ','Γ is a soft غ (y before e and i). Χ is خ (softer before e and i).','Γ غين خفيفة (وياء قبل e و i)، و Χ خاء (أخف قبل e و i).',{L:LI('ΓΧ')}],
+ ['Φ, Ξ, Ψ: the last three','Φ = f, Ξ = ks, Ψ = ps. Now you know all 24.','Φ = ف، Ξ = كس، Ψ = پس. الآن تعرف الحروف الـ24 كلها.',{L:LI('ΦΞΨ')}],
+ ['All 24 letters','Review the whole alphabet in order. Say each letter name aloud.','راجع الأبجدية كلها بالترتيب وقل اسم كل حرف بصوت عالٍ.',{L:ALLL,review:1}],
+ ['Stress and reading whole words','Every word has one stressed syllable. Read every letter; nothing is silent.','لكل كلمة مقطع واحد منبور. تُقرأ كل الحروف ولا شيء صامت.',{R:['stress','all','q'],L:ALLL,review:1,q:['word']}],
+ ['Five ways to say “ee”','αι = e; ει, οι, υι = ee.','αι = «إِ»؛ و ει و οι و υι = «إي».',{C:['αι','ει','οι','υι'],R:['ee']}],
+ ['ου and the gliding ι','ου = oo. ι before a vowel glides: ya, yo.','ου = واو طويلة، و ι قبل حرف علة تنزلق: يا، يو.',{C:['ου','ια / ιο']}],
+ ['αυ and ευ','av/af and ev/ef: the next letter decides.','اڤ/اف و إڤ/إف: الحرف التالي هو الذي يقرر.',{C:['αυ','ευ']}],
+ ['b and d: μπ and ντ','Greek writes b as μπ and d as ντ.','اليونانية تكتب الباء μπ والدال ντ.',{C:['μπ','ντ'],R:['bdg']}],
+ ['g and ng: γκ, γγ, γχ','γκ = g or ng; γγ = ng; γχ = nh.','γκ = g أو «نغ»؛ γγ = «نغ»؛ γχ = نون + خاء.',{C:['γκ','γγ','γχ']}],
+ ['τσ, τζ and the soft γ and σ','τσ = ts, τζ = dz, γ before e/i = y, σ before μ/β = z.','τσ = تس، τζ = دز، γ قبل e/i = ياء، σ قبل μ/β = زاي.',{C:['τσ','τζ','γι / γε','σμ / σβ']}],
+ ['Words that join, and the two dots','τον πατέρα sounds “tom batéra”. Two dots split a pair.','«τον πατέρα» تُلفظ «توم باتيرا»، والنقطتان تفصلان الثنائي.',{R:['join','dots']}],
+ ['All letter pairs','Review every pair and how it changes each letter.','راجع كل الثنائيات وكيف تغيّر صوت كل حرف.',{C:CALL.map(c=>c[0]),review:1}],
+ ['Saying hello','Your first conversation: hi, how are you, see you.','أول محادثة: مرحباً، كيف حالك، إلى اللقاء.',{D:['hello']}],
+ ['Meeting someone','Your name, where you are from, nice to meet you.','اسمك، من أين أنت، تشرفت.',{D:['names']}],
+ ['Polite survival words','Yes, no, please, thank you, sorry, I don’t understand.','نعم، لا، من فضلك، شكراً، آسف، لا أفهم.',{D:['polite']}],
+ ['Numbers 1 to 10','Count, say your age and the time.','العدّ، وقول عمرك والساعة.',{D:['numbers']}],
+ ['At the café','Order a coffee and pay.','اطلب قهوة وادفع.',{D:['cafe']}],
+ ['At the market','Ask prices and buy food.','اسأل عن الأسعار واشترِ الطعام.',{D:['market']}],
+ ['All dialogues','Replay every dialogue with the translations hidden.','أعد كل المحادثات مع إخفاء الترجمة.',{D:LESSONS.map(l=>l.id),review:1}],
+ ['Every sound of each letter: Α to Μ','How each letter changes with the letters around it.','كيف يتغير صوت كل حرف حسب الحروف المجاورة.',{L:LI('ΑΒΓΔΕΖΗΘΙΚΛΜ'),vq:1}],
+ ['Every sound of each letter: Ν to Ω','The second half of the alphabet, every sound.','النصف الثاني من الأبجدية بكل أصواته.',{L:LI('ΝΞΟΠΡΣΤΥΦΧΨΩ'),vq:1}],
+ ['Reading long words','Read words slowly, then at normal speed.','اقرأ الكلمات ببطء ثم بالسرعة العادية.',{L:ALLL,C:CALL.map(c=>c[0]),review:1,q:['word','var']}],
+ ['Listening day','Hear a word and find what you heard.','استمع للكلمة واعرف ما سمعت.',{L:ALLL,D:LESSONS.map(l=>l.id),review:1,q:['hear','mean']}],
+ ['Mixed review','Everything from the month, mixed together.','كل ما تعلّمته هذا الشهر، مختلطاً.',{L:ALLL,C:CALL.map(c=>c[0]),D:LESSONS.map(l=>l.id),review:1,vq:1}],
+ ['Final test','20 questions. Score 18 or more to pass the month and unlock grammar.','٢٠ سؤالاً. أجب على ١٨ أو أكثر لتنجح في الشهر وتفتح قسم القواعد.',{L:ALLL,C:CALL.map(c=>c[0]),D:LESSONS.map(l=>l.id),review:1,vq:1,n:20,pass:18}]
+];
+
+/* =============== SPEECH =============== */
+const VO={};
+const pickVoices=()=>{try{const vs=speechSynthesis.getVoices();for(const k of['el','en','ar'])VO[k]=vs.find(v=>v.lang.toLowerCase().startsWith(k))||null;
+ const miss=[!VO.el&&'Greek',$('readMean').value==='ar'&&!VO.ar&&'Arabic'].filter(Boolean);
+ $('voiceNote').style.display=vs.length&&miss.length?'block':'none';
+ $('voiceNote').textContent=`Your device has no ${miss.join(' or ')} voice installed, so audio may be silent or sound wrong. Add one in your device's language or speech settings, and use the Latin spelling as your guide meanwhile.`}catch(e){}};
+const hasTTS='speechSynthesis' in window;
+if(hasTTS){pickVoices();speechSynthesis.onvoiceschanged=pickVoices}else{$('voiceNote').style.display='block';$('voiceNote').textContent='This browser cannot read text aloud. Try Chrome, Edge or Safari.'}
+let lit=null;
+const utt=(t,lang,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang={el:'el-GR',en:'en-US',ar:'ar-SA'}[lang];if(VO[lang])u.voice=VO[lang];u.rate=rate;return u};
+const speak=(g,en,ar,btn,done)=>{if(!hasTTS)return;try{speechSynthesis.cancel();if(lit)lit.classList.remove('on');lit=btn||null;if(lit)lit.classList.add('on');
+ const slow=$('slow').checked,list=[utt(g,'el',slow?.55:.9)],m=$('readMean').value;
+ if(m==='en'&&en)list.push(utt(en,'en',.95));if(m==='ar'&&ar)list.push(utt(ar,'ar',.95));
+ const last=list[list.length-1];last.onend=last.onerror=()=>{if(btn)btn.classList.remove('on');if(done)done()};
+ list.forEach(u=>speechSynthesis.speak(u))}catch(e){}};
+const spk=(g,en,ar,label)=>`<button class="spk" data-say="${esc(g)}" data-en="${esc(en||'')}" data-ar="${esc(ar||'')}" aria-label="Listen: ${esc(label||g)}" title="Listen">${SPK}</button>`;
+const item=w=>`<div class="it peek">${spk(w.g,w.en,w.ar,w.t)}<div style="flex:1"><span class="w">${w.g}</span><span class="tr">${w.t}</span><div class="mean"><span class="en">${w.en}</span><span class="ar" lang="ar">${w.ar}</span></div></div></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){speak(b.dataset.say,b.dataset.en,b.dataset.ar,b);return}
+ const p=e.target.closest('.peek');if(p)p.classList.toggle('show')});
+
+/* =============== PROGRESS =============== */
+let prog=store.get('prog',{}),passed=store.get('days',{});
+const mastered=i=>(prog[i]||0)>=3;
+const nMast=()=>L.filter((_,i)=>mastered(i)).length;
+const nDays=()=>Object.keys(passed).length;
+const gramOpen=()=>passed[30]&&nMast()===24;
+const credit=(li,ok)=>{if(li==null)return;prog[li]=ok?(prog[li]||0)+1:Math.max(0,(prog[li]||0)-1);store.set('prog',prog)};
+const renderProg=()=>{const n=nMast(),d=nDays();$('mCount').textContent=n;$('mBar').style.width=n/24*100+'%';$('dCount').textContent=d;$('dBar').style.width=d/30*100+'%';
+ $('mini').innerHTML=L.map((x,i)=>`<span class="${mastered(i)?'k':''}">${x.l}</span>`).join('');
+ document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('done',mastered(+t.dataset.i)));
+ $('gNav').innerHTML=gramOpen()?'Grammar':LOCK+'Grammar';const ad=$('abDay');if(ad)ad.textContent=day};
+
+/* =============== RENDERERS =============== */
+const varsHTML=(x,open)=>{const vs=V[x.U];return `<details ${open?'open':''}><summary>All the ways to read ${x.U} ${x.l} (${vs.length})</summary><ol class="vars">${vs.map(([s,en,ar,ex])=>`<li><span class="vs gk">${s}</span><div><p>${en}</p><p class="ar" lang="ar">${ar}</p>${ex.map(item).join('')}</div></li>`).join('')}</ol></details>`};
+const letterCard=(i,open)=>{const x=L[i];return `<div class="lc"><div class="lh"><div class="glyph gk">${x.U}<small>${x.l}${x.U==='Σ'?' ς':''}</small></div>
+ <div style="flex:1;min-width:200px"><div class="nm">${spk(x.name,'','','letter name '+x.nameT)}${x.name} <span class="tr">· ${x.nameT}</span></div>
+ <div class="snd peek"><b>Sound: ${x.s}</b><div class="en">${x.en}</div><div class="ar" lang="ar">${x.ar}</div></div></div></div>
+ ${item(x.w)}${varsHTML(x,open)}</div>`};
+const comboCard=c=>`<div class="combo"><div class="hd">${spk(c[4][0].g,c[4][0].en,c[4][0].ar)}<span class="c gk">${c[0]}</span><div><div class="s">sounds <em>${c[1]}</em></div><div class="d">${c[2]}</div><div class="d ar" lang="ar">${c[3]}</div></div></div><div class="exs">${c[4].map(item).join('')}</div></div>`;
+const ruleCard=k=>{const [h,en,ar,ex]=RULES[k];return `<div class="rule"><h3>${h}</h3><p>${en}</p><p class="ar" lang="ar">${ar}</p>${ex.map(item).join('')}</div>`};
+const dlgHTML=l=>`<div class="row" style="margin-top:0"><button class="play" data-play="${l.id}">${SPK}Play whole dialogue</button></div>
+ <h3 style="margin-top:14px">${l.t}</h3><p class="note">${l.note}</p><p class="note ar" lang="ar">${l.noteAr}</p>
+ <div class="dlg">${l.d.map(([w,g,t,en,ar])=>`<div class="line ${w==='B'?'b':''}"><span class="who">${w==='A'?'Α':'Β'}</span><div class="bub peek">${spk(g,en,ar,t)}<div style="flex:1"><span class="g">${g}</span><span class="tr">${t}</span><span class="en">${en}</span><span class="ar" lang="ar">${ar}</span></div></div></div>`).join('')}</div>
+ <h3 style="margin-top:24px">Key words</h3>
+ <div style="overflow-x:auto"><table class="vtable"><thead><tr><th></th><th>Greek</th><th>Say it</th><th>English</th><th>Arabic</th></tr></thead><tbody>${l.v.map(w=>`<tr class="peek"><td>${spk(w.g,w.en,w.ar,w.t)}</td><td>${w.g}</td><td class="tr">${w.t}</td><td class="en">${w.en}</td><td class="ar" lang="ar">${w.ar}</td></tr>`).join('')}</tbody></table></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const l=LM[b.dataset.play],bs=[...b.parentElement.parentElement.querySelectorAll('.dlg .spk')];
+ const step=i=>{if(i>=l.d.length)return;const [,g,,en,ar]=l.d[i];speak(g,en,ar,bs[i],()=>setTimeout(()=>step(i+1),400))};step(0)});
+
+/* =============== QUIZ ENGINE =============== */
+const ALLW=[...L.map(x=>x.w),...Object.values(V).flat().flatMap(v=>v[3]),...CALL.flatMap(c=>c[4]),...Object.values(RULES).flatMap(r=>r[3])];
+const ALLM=LESSONS.flatMap(l=>[...l.d.map(d=>W(d[1],d[2],d[3],d[4])),...l.v]);
+const WM={},MM={};ALLW.forEach(w=>WM[w.g]=WM[w.g]||w);ALLM.forEach(w=>MM[w.g]=MM[w.g]||w);
+let OP=ALLL;const P=f=>OP.map(j=>f(L[j]));
+const opts=(ans,pool)=>shuf([ans,...shuf([...new Set(pool)].filter(p=>p!==ans)).slice(0,3)]);
+const G={
+ ls:i=>{const x=L[i];return{id:'ls|'+i,ask:'What sound does this letter make?',big:x.U+x.l,ans:x.s,opts:opts(x.s,P(y=>y.s)),say:x.w,li:i}},
+ ln:i=>{const x=L[i];return{id:'ln|'+i,ask:'What is this letter called?',big:x.U+x.l,ans:x.nameT,opts:opts(x.nameT,P(y=>y.nameT)),say:{g:x.name},li:i}},
+ hear:i=>{const x=L[i];return{id:'hear|'+i,ask:'Listen. Which letter does the word start with?',big:'?',reveal:x.w.g,ans:x.U+x.l,opts:opts(x.U+x.l,P(y=>y.U+y.l)),say:x.w,li:i,auto:1}},
+ word:g=>{const w=WM[g];return{id:'word|'+g,ask:'How do you read this word?',big:w.g,word:1,ans:w.t,opts:opts(w.t,ALLW.map(x=>x.t)),say:w}},
+ mean:g=>{const w=MM[g];return{id:'mean|'+g,ask:'What does it mean?',big:w.g,word:1,ans:w.en,opts:opts(w.en,ALLM.map(x=>x.en)),lab:Object.fromEntries(ALLM.map(x=>[x.en,x.ar])),say:w}},
+ pair:k=>{const c=CM[k];return{id:'pair|'+k,ask:'How does this pair sound?',big:c[0],ans:c[1],opts:opts(c[1],CALL.map(x=>x[1])),say:c[4][0]}},
+ var:(i,g)=>{const x=L[i],vs=V[x.U];let v=g&&vs.find(z=>z[3].some(e=>e.g===g)),w=v&&v[3].find(e=>e.g===g);if(!v){v=rnd(vs);w=rnd(v[3])}
+  return{id:'var|'+i+'|'+w.g,ask:`How is ${x.U} ${x.l} read in this word?`,big:w.g,word:1,ans:v[0],opts:[...new Set(vs.map(z=>z[0]))].slice(0,4),say:w,li:i}}
+};
+const fromId=id=>{const [t,a,b]=id.split('|');if(t==='var')return G.var(+a,b);if(['ls','ln','hear'].includes(t))return G[t](+a);return G[t](a)};
+const fixOpts=q=>{if(!q.opts.includes(q.ans))q.opts[0]=q.ans;q.opts=shuf([...new Set(q.opts)]);return q};
+
+/* mistakes bank: a wrong answer must be answered right twice to leave it */
+let miss=store.get('miss',{});
+const missUpd=(id,ok)=>{if(!id)return;if(!ok)miss[id]=2;else if(miss[id]&&!--miss[id])delete miss[id];store.set('miss',miss);const m=$('missN');if(m)m.textContent=Object.keys(miss).length};
+
+const Quiz=(root,{list,gen,onEnd,onAns})=>{
+ let i=0,score=0,q,done;const n=list?list.length:0,wrong=[];
+ const draw=()=>{q=fixOpts(list?fromId(list[i]):gen());done=false;i++;
+  root.innerHTML=`<div class="qcard"><div class="qtop"><span>${q.ask}</span><span>${n?`${i} / ${n}`:''}</span></div>
+  <div class="big gk ${q.word?'word':''}">${q.big}</div>
+  <button class="play" data-h>${SPK}Hear it</button>
+  <div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${o}${q.lab&&q.lab[o]?`<span class="ar" lang="ar">${q.lab[o]}</span>`:''}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite"></div><button class="play" data-n hidden>${n&&i>=n?'See result':'Next question'}</button></div>`;
+  if(q.auto)setTimeout(()=>speak(q.say.g,'','',root.querySelector('[data-h]')),200)};
+ root.onclick=e=>{const o=e.target.closest('[data-o]');
+  if(e.target.closest('[data-h]')){speak(q.say.g,q.say.en,q.say.ar,e.target.closest('[data-h]'));return}
+  if(e.target.closest('[data-n]')){n&&i>=n?onEnd(score,wrong):draw();return}
+  if(!o||done)return;done=true;const ok=o.dataset.o===q.ans;if(ok)score++;else wrong.push({q,given:o.dataset.o});
+  o.classList.add(ok?'right':'wrong');if(!ok)[...root.querySelectorAll('[data-o]')].find(c=>c.dataset.o===q.ans)?.classList.add('right');
+  if(q.reveal){const b=root.querySelector('.big');b.textContent=q.reveal;b.classList.add('word')}
+  root.querySelector('.fb').textContent=ok?'Σωστά! Correct!':'Not quite — the answer is '+q.ans;
+  root.querySelector('[data-n]').hidden=false;credit(q.li,ok);missUpd(q.id,ok);renderProg();onAns&&onAns(ok);speak(q.say.g,q.say.en,q.say.ar)};
+ draw()};
+
+/* what to study again for a wrong answer */
+const learnHTML=q=>{const [t,a,b]=q.id.split('|');
+ if(['ls','ln','hear'].includes(t)){const x=L[+a];return `<div class="it peek">${spk(x.name,'','',x.nameT)}<div style="flex:1"><span class="w gk">${x.U} ${x.l}</span> <span class="w">${x.name}</span><span class="tr">${x.nameT}</span><div class="en">Sound “${x.s}”: ${x.en}</div><div class="ar" lang="ar">${x.ar}</div></div></div>${item(x.w)}`}
+ if(t==='var'){const x=L[+a],v=V[x.U].find(z=>z[3].some(e=>e.g===b));return `<p><b>${x.U} ${x.l} → ${v[0]}</b> · ${v[1]}</p><p class="ar" lang="ar">${v[2]}</p>${v[3].map(item).join('')}`}
+ if(t==='pair'){const c=CM[a];return `<p><b>${c[0]} → ${c[1]}</b> · ${c[2]}</p><p class="ar" lang="ar">${c[3]}</p>${c[4].map(item).join('')}`}
+ return item(t==='mean'?MM[a]:WM[a])};
+const wrongList=wr=>{const seen=new Set;return wr.filter(w=>!seen.has(w.q.id)&&seen.add(w.q.id)).map(({q,given})=>`<div class="wr"><p class="note">${q.ask}</p><p><span class="gk" style="font-size:22px;font-weight:700">${q.reveal||q.big}</span> — you chose <s>${esc(given)}</s>, correct: <b>${q.ans}</b></p>${learnHTML(q)}</div>`).join('')};
+
+/* question ids covering a day's material */
+const varIds=Ls=>(Ls||[]).filter(i=>V[L[i].U].length>1).flatMap(i=>V[L[i].U].map(v=>'var|'+i+'|'+v[3][0].g));
+const wordIds=s=>[...(s.L||[]).map(i=>'word|'+L[i].w.g),...(s.C||[]).flatMap(k=>CM[k][4].map(w=>'word|'+w.g)),...(s.R||[]).flatMap(k=>RULES[k][3].map(w=>'word|'+w.g))];
+const meanIds=Ds=>(Ds||[]).flatMap(id=>[...LM[id].d.map(d=>'mean|'+d[1]),...LM[id].v.map(w=>'mean|'+w.g)]);
+const dayIds=s=>{let ids=[];
+ if(s.q)s.q.forEach(t=>{if(['ls','ln','hear'].includes(t))s.L.forEach(i=>ids.push(t+'|'+i));if(t==='word')ids.push(...wordIds(s));if(t==='var')ids.push(...varIds(s.L));if(t==='mean')ids.push(...meanIds(s.D))});
+ else{if(s.L)s.L.forEach(i=>s.review?ids.push(rnd(['ls','ln','hear'])+'|'+i):ids.push('ls|'+i,'ln|'+i,'hear|'+i,'word|'+L[i].w.g));
+  if(s.vq)ids.push(...varIds(s.L));
+  if(s.C)s.C.forEach(k=>ids.push('pair|'+k,...CM[k][4].map(w=>'word|'+w.g)));
+  if(s.R)ids.push(...wordIds({R:s.R}));
+  if(s.D)ids.push(...meanIds(s.D))}
+ return [...new Set(ids)]};
+const sample=(a,k)=>shuf(a).slice(0,k);
+
+/* =============== TODAY =============== */
+const firstOpen=()=>{for(let d=1;d<=30;d++)if(!passed[d])return d;return 30};
+let day=store.get('day',firstOpen()),warm=store.get('warm',{});
+const unlocked=d=>d===1||!!passed[d-1];
+const seenTo=d=>[...new Set(DAYS.slice(0,d).flatMap(x=>x[3].L||[]))];
+const setOP=d=>{const s=seenTo(d);OP=s.length>=4?s:ALLL};
+const testList=s=>{const ids=dayIds(s),n=s.n||Math.min(15,Math.max(10,ids.length));const list=sample(ids,n);while(list.length<n)list.push(rnd(ids));return shuf(list)};
+const passOf=(s,n)=>s.pass||Math.ceil(n*.9);
+const warmList=d=>{const m=sample(Object.keys(miss),4),y=sample(dayIds(DAYS[d-2][3]),d>2?4:8),e=d>2?sample([...new Set(DAYS.slice(0,d-2).flatMap(x=>dayIds(x[3])))],4):[];
+ return shuf([...new Set([...m,...y,...e])]).slice(0,10)};
+const STEP=(a,b,c)=>`<ol class="steps">${[['Warm-up review',a],['Study the lesson',b],['Session test',c]].map(([t,st])=>`<li class="${st}">${t}</li>`).join('')}</ol>`;
+const W1=()=>day>1?'ok':'skip';
+const renderDays=()=>{renderDaysH();const c=$('days').querySelector('[aria-pressed=true]');if(c)$('days').scrollLeft=c.offsetLeft-$('days').clientWidth/2+24};
+const renderDaysH=()=>$('days').innerHTML=DAYS.map((_,k)=>{const d=k+1;return `<button data-d="${d}" class="${passed[d]?'pass':''} ${unlocked(d)?'':'lock'}" aria-pressed="${d===day}" aria-label="Day ${d}${passed[d]?', passed':''}${unlocked(d)?'':', locked'}">${d}</button>`}).join('');
+const renderDay=()=>{const [t,en,ar,s]=DAYS[day-1];renderDays();
+ $('dayHd').innerHTML=`<h2><span class="num">Day ${day}</span> · ${t}</h2><p class="lead">${en}</p><p class="ar" lang="ar" style="color:var(--mute);font-size:17px">${ar}</p>${passed[day]?`<p class="note" style="color:var(--ok);font-weight:700">Passed with ${passed[day]} — you can move on or repeat it.</p>`:''}`;
+ let h='';
+ if(s.R)h+=`<div class="rules">${s.R.map(ruleCard).join('')}</div>`;
+ if(s.L&&(!s.review||s.vq&&s.L.length<=12))h+=s.L.map(i=>letterCard(i,!!s.vq)).join('');
+ else if(s.L)h+=`<div><h3>The alphabet</h3><p class="note">Press a letter to open it in Letters with every sound.</p><div class="minitiles">${s.L.map(i=>`<a href="#letters" data-li="${i}" class="gk" aria-label="${L[i].nameT}">${L[i].U}${L[i].l}</a>`).join('')}</div><div class="row"><button class="play" id="sayAll">${SPK}Say all 24 letter names</button></div></div>`;
+ if(s.C&&!s.review)h+=`<div class="cgrid" style="margin-top:0">${s.C.map(k=>comboCard(CM[k])).join('')}</div>`;
+ else if(s.C)h+=`<div><h3>Letter pairs</h3><div class="minitiles">${s.C.map(k=>`<a href="#sounds" class="gk" style="width:auto;padding:0 12px">${k}</a>`).join('')}</div></div>`;
+ if(s.D&&s.D.length===1)h+=`<div class="lc">${dlgHTML(LM[s.D[0]])}</div>`;
+ else if(s.D)h+=`<div><h3>Dialogues</h3><div class="row">${s.D.map(id=>`<a class="pill" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="#talk" data-les="${id}">${LM[id].t}</a>`).join('')}</div></div>`;
+ $('learn').innerHTML=h;$('abDay').textContent=day;
+ const sa=$('sayAll');if(sa)sa.onclick=()=>speak(L.map(x=>x.name).join(', '),'','',sa);
+ renderSession()};
+const sheet=$('qsheet'),setS=$('settings');
+const openSheet=t=>{$('qsT').textContent=t;sheet.hidden=false;document.body.classList.add('lock');const b=$('qsB');b.scrollTop=0;return b};
+const closeSheet=()=>{sheet.hidden=true;document.body.classList.remove('lock');try{speechSynthesis.cancel()}catch(e){}};
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===sheet){closeSheet();renderSession()}});
+$('setBtn').onclick=()=>{setS.hidden=false;document.body.classList.add('lock')};
+setS.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===setS||e.target.closest('a')){setS.hidden=true;document.body.classList.remove('lock')}});
+const top0=el=>{el.scrollTop=0};
+const renderSession=()=>{const s=DAYS[day-1][3],C=$('sess');setOP(day);const mc=Object.keys(miss).length;
+ if(day>1&&!warm[day]){C.innerHTML=STEP('now','','')+`<h3>Step 1 · Warm-up review</h3><p class="note">Up to 10 questions on earlier lessons${mc?`, including your past mistakes (${mc} still to fix)`:''}. Wrong answers keep coming back until you get each one right twice.</p><button class="play big" id="startW">Start warm-up</button>`;
+  $('startW').onclick=runWarm;return}
+ const n=testList(s).length,pass=passOf(s,n),pd=passed[day];
+ C.innerHTML=STEP(W1(),pd?'ok':'now',pd?'ok':'')+(pd?`<h3>Day ${day} passed with ${pd}</h3><p class="note">Retake the test any time, or move on.</p>`:`<h3>Step 2 · Study the lesson below</h3><p class="note">Press every speaker and repeat out loud. Then take the test: ${n} questions, ${pass} right to pass (90%). If you score less, you study and drill your mistakes, then retake.</p>`)
+  +`<div class="row"><button class="play big" id="startT">${pd?'Retake the test':'Start the test'}</button>${pd&&day<30?`<button class="pill" id="nextD">Go to Day ${day+1}</button>`:''}</div>`;
+ $('startT').onclick=()=>runTest(testList(s),pass);const nd=$('nextD');if(nd)nd.onclick=()=>{setDay(day+1);scrollTo(0,0)}};
+const runWarm=()=>{const list=warmList(day),R=openSheet('Warm-up review · Day '+day);
+ R.innerHTML=STEP('now','','')+'<div id="sq"></div>';
+ Quiz($('sq'),{list,onEnd:(sc,wr)=>{warm[day]=1;store.set('warm',warm);
+  R.innerHTML=STEP('ok','now','')+`<div class="qcard"><div class="res"><big>${sc} / ${list.length}</big>Warm-up done.</div><button class="play" id="cont">Continue to today’s lesson</button></div>`+(wr.length?`<h3 style="margin-top:18px">Look at these again</h3>${wrongList(wr)}`:'');top0(R);
+  $('cont').onclick=()=>{closeSheet();renderSession();$('dayHd').scrollIntoView({behavior:'smooth'})}}})};
+const runTest=(list,pass)=>{const R=openSheet('Session test · Day '+day),n=list.length;
+ R.innerHTML=STEP(W1(),'ok','now')+`<p class="note">Pass mark: ${pass} of ${n}.</p><div id="sq"></div>`;
+ Quiz($('sq'),{list,onEnd:(sc,wr)=>{top0(R);
+  if(sc>=pass){passed[day]=sc+' / '+n;store.set('days',passed);renderProg();renderDays();
+   R.innerHTML=STEP(W1(),'ok','ok')+`<div class="qcard"><div class="res"><big>${sc} / ${n}</big>Passed! Μπράβο!</div>${day<30?`<button class="play" id="goNext">Go to Day ${day+1}</button>`:'<p>You finished the month! Grammar opens once all 24 letters are mastered.</p>'}</div>`+(wr.length?`<h3 style="margin-top:18px">Your mistakes — they come back in the next warm-up</h3>${wrongList(wr)}`:'');
+   const g=$('goNext');if(g)g.onclick=()=>{closeSheet();setDay(day+1);scrollTo(0,0)}}
+  else{const ids=[...new Set(wr.map(w=>w.q.id))];
+   R.innerHTML=STEP(W1(),'ok','now')+`<div class="qcard"><div class="res"><big>${sc} / ${n}</big>Not yet — you need ${pass}. Let’s fix what you missed.</div></div>
+   <h3 style="margin-top:18px">Learn these again</h3><p class="note">Read each one, press the speaker and say it aloud.</p>${wrongList(wr)}
+   <button class="play big" id="drill" style="margin-top:14px">I’ve studied them — drill my mistakes</button>`;
+   $('drill').onclick=()=>drill(ids,()=>{R.innerHTML=STEP(W1(),'ok','now')+`<div class="qcard"><div class="res">All your mistakes are fixed.</div><p>Now retake the full test with new questions.</p><button class="play" id="retake">Retake the test</button></div>`;top0(R);
+    $('retake').onclick=()=>runTest(testList(DAYS[day-1][3]),pass)})}}})};
+const drill=(ids,done)=>{const R=$('qsB');top0(R);
+ R.innerHTML=STEP(W1(),'ok','now')+`<h3>Drill your mistakes</h3><p class="note">Answer every one correctly. Any you miss come round again.</p><div id="sq"></div>`;
+ Quiz($('sq'),{list:shuf(ids),onEnd:(sc,wr)=>wr.length?drill([...new Set(wr.map(w=>w.q.id))],done):done()})};
+const setDay=d=>{day=d;store.set('day',d);renderDay()};
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&unlocked(+b.dataset.d))setDay(+b.dataset.d)});
+$('learn').addEventListener('click',e=>{const a=e.target.closest('[data-li]');if(a){sel(+a.dataset.li)}const l=e.target.closest('[data-les]');if(l){les=l.dataset.les;store.set('les',les);renderTalk()}});
+
+/* =============== LETTERS VIEW =============== */
+let cur=store.get('cur',0),grp='all';
+const GROUPS=[['all','All 24'],['v','Vowels'],['c','Consonants'],['same','Look like English'],['trap','Tricky look-alikes'],['many','Change with neighbours']];
+const inGrp=x=>grp==='all'||(grp==='same'?'ΑΒΕΖΙΚΜΟΤ'.includes(x.U):grp==='trap'?'ΗΡΝΧΥΒ'.includes(x.U):grp==='many'?V[x.U].length>1:x.type===grp);
+const renderGrid=()=>{$('groups').innerHTML=GROUPS.map(([k,n])=>`<button class="pill" data-g="${k}" aria-pressed="${k===grp}">${n}</button>`).join('');
+ $('grid').innerHTML=L.map((x,i)=>inGrp(x)?`<button class="tile" data-i="${i}" aria-pressed="${i===cur}" aria-label="${x.nameT}"><b class="gk">${x.U}${x.l}</b><span>${x.nameT}</span></button>`:'').join('');renderProg()};
+const renderFocus=()=>{$('focus').innerHTML=letterCard(cur,true)+`<div class="row"><button class="pill" id="prev">← Previous</button><button class="pill" id="next">Next →</button></div>`;
+ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1)};
+const sel=i=>{cur=(i+24)%24;store.set('cur',cur);renderFocus();document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.i===cur))};
+const go=d=>{sel(cur+d);speak(L[cur].name)};
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){sel(+t.dataset.i);speak(L[cur].name,'','',null);if(innerWidth<860)$('focus').scrollIntoView({behavior:'smooth'})}});
+$('groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;renderGrid()}});
+
+/* =============== SOUNDS + TALK =============== */
+$('combos').innerHTML=COMBOS.map(g=>`<div class="cgroup"><h3>${g.h}</h3><div class="cgrid">${g.items.map(comboCard).join('')}</div></div>`).join('');
+$('rules').innerHTML=Object.keys(RULES).map(ruleCard).join('');
+let les=store.get('les','hello');
+const renderTalk=()=>{$('lessons').innerHTML=LESSONS.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===les}"><b>${l.t}</b><span class="gk">${l.s}</span></button>`).join('');$('talkBody').innerHTML=dlgHTML(LM[les]||LESSONS[0])};
+$('lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){les=b.dataset.l;store.set('les',les);renderTalk()}});
+
+/* =============== PRACTICE =============== */
+const MODES=[['ls','Letter → sound'],['ln','Letter → name'],['hear','Listen → letter'],['var','Every sound of a letter'],['pair','Letter pairs'],['word','Read the word'],['mean','Meanings'],['miss','My mistakes']];
+let mode='ls';const sess={r:0,a:0,st:0,best:0};
+const pracGen=()=>{OP=ALLL;const wl=()=>rnd(ALLL.flatMap(i=>Array(mastered(i)?1:4).fill(i)));const mk=Object.keys(miss);
+ if(mode==='miss'&&mk.length)return fromId(rnd(mk));
+ if(mode==='ln'||mode==='hear')return G[mode](wl());
+ if(mode==='var')return G.var(rnd(ALLL.filter(i=>V[L[i].U].length>1)));
+ if(mode==='pair')return G.pair(rnd(CALL)[0]);if(mode==='word')return G.word(rnd(ALLW).g);if(mode==='mean')return G.mean(rnd(ALLM).g);return G.ls(wl())};
+const startPrac=()=>{const mc=Object.keys(miss).length;$('modes').innerHTML=MODES.map(([k,n])=>`<button class="pill" data-m="${k}" aria-pressed="${k===mode}">${n}${k==='miss'?` (${mc})`:''}</button>`).join('');
+ if(mode==='miss'&&!mc){$('pracQuiz').innerHTML='<div class="qcard"><div class="res">No mistakes to fix right now. Well done!</div></div>';return}
+ Quiz($('pracQuiz'),{gen:pracGen,onAns:ok=>{sess.a++;if(ok){sess.r++;sess.st++;sess.best=Math.max(sess.best,sess.st)}else sess.st=0;$('sRight').textContent=sess.r;$('sAsked').textContent=sess.a;$('sStreak').textContent=sess.best}})};
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;startPrac()}});
+$('reset').onclick=()=>{const r=$('reset');if(r.dataset.c){prog={};passed={};miss={};warm={};['prog','days','miss','warm'].forEach(k=>store.set(k,{}));day=1;store.set('day',1);renderProg();renderDay();renderGrid();r.textContent='Progress cleared';delete r.dataset.c}else{r.dataset.c=1;r.textContent='Tap again to erase everything'}};
+
+/* =============== GRAMMAR =============== */
+const renderGram=()=>{const a=!!passed[30],b=nMast()===24;
+ $('gramBody').innerHTML=gramOpen()?`<h2>Grammar is unlocked</h2><p class="lead">You have finished the month and mastered every letter. Next we build Unit 1 together: the articles ο / η / το, and the verbs είμαι (to be) and έχω (to have).</p><p class="ar" lang="ar" style="font-size:17px">أحسنت! أنهيت الشهر وأتقنت كل الحروف. الخطوة التالية: أدوات التعريف ο / η / το، والفعلان είμαι (يكون) و έχω (يملك).</p>`
+ :`<div class="lockbox"><h2>${LOCK.replace('<svg','<svg style="width:26px;height:26px;fill:currentColor;vertical-align:-3px"')} Grammar opens when you control the basics</h2>
+  <p class="lead">Grammar and verbs come after your first month, once reading is automatic.</p><p class="ar" lang="ar">تُفتح القواعد والأفعال بعد الشهر الأول، عندما تصبح القراءة سهلة عليك.</p>
+  <ul><li class="${a?'ok':''}">Pass the Day 30 final test ${a?'— done':`— ${nDays()} of 30 days passed`}</li><li class="${b?'ok':''}">Master all 24 letters ${b?'— done':`— ${nMast()} of 24 so far (3 right answers each)`}</li></ul>
+  <p class="note">What comes next: the articles ο / η / το, the verbs είμαι “to be” and έχω “to have”, then present-tense verbs.</p></div>`};
+
+/* =============== TOGGLES + ROUTER =============== */
+const TG=['slow','hideTr','hideEn','hideAr'];
+const applyT=()=>{document.body.classList.toggle('hideT',$('hideTr').checked);document.body.classList.toggle('hideE',$('hideEn').checked);document.body.classList.toggle('hideA',$('hideAr').checked);
+ store.set('tog2',{c:TG.map(i=>$(i).checked),m:$('readMean').value});pickVoices()};
+const tg=store.get('tog2',{c:[],m:''});TG.forEach((i,k)=>$(i).checked=!!tg.c[k]);$('readMean').value=tg.m||'';
+[...TG,'readMean'].forEach(i=>$(i).addEventListener('change',applyT));
+const VIEWS=['today','letters','sounds','talk','practice','grammar'];
+const route=()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+ document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='grammar')renderGram();if(v==='practice')startPrac();if(v==='today')renderDay();
+ try{speechSynthesis.cancel()}catch(e){};scrollTo(0,0)};
+addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(!document.querySelector('[data-view=letters].on')||/INPUT|BUTTON|SELECT|SUMMARY/.test(e.target.tagName))return;
+ if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '){e.preventDefault();speak(L[cur].w.g,L[cur].w.en,L[cur].w.ar)}});
+
+if(!unlocked(day))day=firstOpen();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+applyT();renderGrid();renderFocus();renderTalk();renderProg();route();
+}
+</script>
+</body>
+</html>
