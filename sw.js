@@ -1,6 +1,10 @@
 // Offline support: network first, cached copy when offline.
-const C='greek-v1';
-const A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+// Bump C when the file list changes.
+const C='greek-v2';
+const A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','css/app.css',
+ 'js/core.js','js/sheets.js','js/content/letters.js','js/content/pairs-rules.js','js/content/dialogues.js','js/content/days.js',
+ 'js/speech.js','js/progress.js','js/ui.js','js/quiz.js','js/views/today.js','js/views/letters.js','js/views/talk.js',
+ 'js/views/practice.js','js/views/grammar.js','js/backup.js','js/onboarding.js','js/app.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

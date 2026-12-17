@@ -74,6 +74,7 @@ Progress is saved on the device, in the browser's local storage.
 | 2 | Arabic alongside English everywhere; every sound of each letter depending on its neighbours; speaker button on everything; 30-day plan with locked days; grammar locked until the basics are mastered |
 | 3 | Warm-up review of earlier lessons at the start of each day; 90% session test; study → drill → retake loop for wrong answers; mistake bank |
 | 4 | Phone app layout (bottom tab bar, settings sheet, full-screen tests), installable with an icon, works offline |
+| 5 | Code split into separate files; welcome screen; day streak, daily goal and stats card; quiz progress bar and feedback bar with Continue; keys 1–4 and Enter on a keyboard; letter details in a bottom sheet; backup and restore of progress; “new version” notice |
 
 ## Next steps
 
@@ -85,13 +86,41 @@ Progress is saved on the device, in the browser's local storage.
   - letter-matching game
   - recording your own voice to compare with the Greek voice
 
-## Files
+## How the code is organised
 
-| File | Purpose |
-|---|---|
-| `index.html` | The whole app: content, design and logic in one file |
-| `manifest.webmanifest` | App name, icon and colours for installing on a phone |
-| `sw.js` | Service worker that keeps the app working offline |
-| `icon-192.png`, `icon-512.png` | App icons |
+No build step and no framework: plain HTML, CSS and JavaScript files that GitHub Pages serves as they are. The scripts load in order with `defer` and share one global scope.
 
-No build step is needed: GitHub Pages serves the files as they are.
+```
+index.html              App shell: top bar, tab bar, sheets, empty sections
+manifest.webmanifest    Name, icon and colours for installing on a phone
+sw.js                   Offline support (network first, cached copy offline)
+icon-192.png, icon-512.png
+css/app.css             All styles (light and dark)
+js/core.js              Helpers: $, escaping, icons, storage, random
+js/sheets.js            Bottom sheets: open, close, Escape key, focus
+js/content/             Course content: edit these to change or add lessons
+  letters.js            24 letters + every sound of each letter
+  pairs-rules.js        Letter pairs and reading rules
+  dialogues.js          Conversations and key words
+  days.js               The 30-day plan
+js/speech.js            Greek voice + optional English or Arabic meaning
+js/progress.js          Letters mastered, days passed, streak, daily goal
+js/ui.js                Card renderers (letter, pair, rule, dialogue)
+js/quiz.js              Question types, mistake bank, quiz engine
+js/views/               One file per tab: today, letters, talk, practice, grammar
+js/backup.js            Save / restore progress (file or code)
+js/onboarding.js        First-run welcome screen
+js/app.js               Settings, routing, start-up
+```
+
+**Adding a new unit** (for example grammar) means adding a content file in `js/content/`, its view in `js/views/`, a `<script>` line in `index.html`, and the new files in the `A` list in `sw.js` (then bump the cache name `C`).
+
+**Saved data** lives in the browser's local storage under keys that start with `gk_`. `gk_ver` holds the format version, so a later change can convert old progress instead of losing it.
+
+## Useful references
+
+- [web.dev: Learn PWA](https://web.dev/learn/pwa/): installable, offline web apps
+- [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) · [Material Design 3](https://m3.material.io/): native-feeling phone UI
+- [Laws of UX](https://lawsofux.com/) · [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
+- [Mobbin](https://mobbin.com/): screens from real apps (Duolingo, Babbel, Busuu)
+- [How to Remember Anything Forever-ish](https://ncase.me/remember/): interactive explainer of spaced repetition
