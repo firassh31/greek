@@ -50,6 +50,8 @@ A day unlocks only when the day before it is passed. Grammar unlocks only after 
 - **Session timer:** pick 15 or 30 minutes (default in Settings). It starts with the warm-up or test, shows in the top bar, pauses with one tap and pauses by itself when you leave the app. When time is up you can add 5 minutes or stop and keep your place.
 - **Saved place:** tap “I got here” under any lesson card to flag where you stopped; the app also remembers the furthest card you scrolled to. A half-done warm-up or test is saved after every answer, and “Continue where you left off” takes you back to the same question.
 - **Letters:** all 24 letters. Each one shows every way it can sound next to other letters, with examples you can hear. Γ, for example, has gh, y, g, ng and n.
+- **Ways-to-read game:** for each letter, “All the ways to read” is a game. You see one way first: the sound, the rule in English and Arabic, and words with the letters that make the sound marked. Then you try: find which letters make that sound in a word. A miss shows it again and goes into your mistakes. Dots show which ways you have learned; “See all” lists them at once.
+- **Advanced exam:** every letter and letter-pair day has an optional extra exam of 10 tricky questions: which letters make a sound inside a real word (γ is the “n” in έλεγχος, σ is the “z” in κόσμος) and which spellings sound the same (αι = ε, οι = η, ξ = κσ). 90% to pass; a passed day gets a ★. Practice also has an “Advanced: tricky sounds” mode.
 - **Pairs:** the letter pairs and reading rules.
 - **Talk:** six dialogues with “Play whole dialogue” and key-word tables.
 - **Practice:** endless quizzes in 8 modes:
@@ -78,6 +80,7 @@ Progress is saved on the device, in the browser's local storage.
 | 4 | Phone app layout (bottom tab bar, settings sheet, full-screen tests), installable with an icon, works offline |
 | 5 | Code split into separate files; welcome screen; day streak, daily goal and stats card; quiz progress bar and feedback bar with Continue; keys 1–4 and Enter on a keyboard; letter details in a bottom sheet; backup and restore of progress; “new version” notice |
 | 6 | Session timer (15 or 30 min) with pause, +5 min when time is up; “I got here” flags on lesson cards; half-done warm-up or test saved after every answer and resumable |
+| 7 | “All the ways to read” is now a show-then-try game with marked letters; optional ★ Advanced exam on every letter and letter-pair day; Advanced practice mode |
 
 ## Next steps
 
@@ -104,6 +107,7 @@ js/sheets.js            Bottom sheets: open, close, Escape key, focus
 js/content/             Course content: edit these to change or add lessons
   letters.js            24 letters + every sound of each letter
   pairs-rules.js        Letter pairs and reading rules
+  spell.js              Which letters make each sound; tricky same-sound pairs
   dialogues.js          Conversations and key words
   days.js               The 30-day plan
 js/speech.js            Greek voice + optional English or Arabic meaning
@@ -112,6 +116,8 @@ js/timer.js             15/30-minute session timer, pause, time-up notice
 js/place.js             Flags, last card seen, saved half-done quizzes
 js/ui.js                Card renderers (letter, pair, rule, dialogue)
 js/quiz.js              Question types, mistake bank, quiz engine
+js/vgame.js             The “All the ways to read” game
+js/adv.js               Advanced exam questions and screen
 js/views/               One file per tab: today, letters, talk, practice, grammar
 js/backup.js            Save / restore progress (file or code)
 js/onboarding.js        First-run welcome screen

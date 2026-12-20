@@ -280,3 +280,35 @@ footer{font-size:14px;color:var(--mute)}
 .tused{display:block;font-size:15px;font-weight:500;margin-top:6px}
 #tup{gap:8px;flex-wrap:wrap;justify-content:center}
 #tup .pill{background:var(--card);color:var(--ink)}#tup #tAdd5{background:var(--coral);color:#fff}
+
+/* ===== Ways-to-read game and advanced exam ===== */
+mark{background:color-mix(in srgb,var(--coral) 28%,transparent);color:inherit;border-radius:6px;padding:0 2px;box-shadow:inset 0 -3px 0 var(--coral)}
+.qcard mark{background:#ffd166;color:#0f1b2d;box-shadow:none;padding:0 4px}
+.vgd summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vgc{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sea2);color:var(--sea)}
+.vgdots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vgdots button{min-width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
+.vgdots button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.vgdots button.cur{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 30%,transparent)}
+.vgdots .vgl{padding:0 14px;margin-left:auto}
+.vgdots .vgl[aria-pressed=true]{background:var(--sea2)}
+.vgcard{padding:14px;border-radius:16px;background:var(--sea2);display:flex;flex-direction:column;gap:8px}
+.vgcard p{margin:0}
+.vgcard .it{padding:4px 0}.vgcard .spk{background:var(--card)}
+.vgk{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.vgsnd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.vgw{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(34px,9vw,48px);font-weight:800;padding:6px 0}
+.vgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vgo button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800}
+.vgo button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.vgo button.wrong{background:var(--coral);border-color:var(--coral);color:#fff}
+.vgo button:disabled:not(.right):not(.wrong){opacity:.55}
+.vgfb:empty{display:none}.vgfb{display:flex;flex-direction:column;gap:8px}
+.okm{color:var(--ok);font-weight:700}.badm{color:var(--coral);font-weight:700}
+.vgcard.done{text-align:center;align-items:center}.vgbig{font-size:44px;color:#f4b400;line-height:1}
+.advbox{margin-top:16px;padding:14px;border-radius:16px;border:2px dashed color-mix(in srgb,#f4b400 70%,var(--line));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.advbox p{margin:0}.advh{display:flex;align-items:center;gap:8px}
+.advh .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sea2);color:var(--mute)}
+.advok{color:var(--ok);font-weight:700}
+.days button{position:relative}.days .star{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:13px;color:#f4b400;text-shadow:0 0 2px var(--card)}
+.opts.gko button{font-size:26px;font-family:"GFS Didot",Commissioner,serif}

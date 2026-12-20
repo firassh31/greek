@@ -20,14 +20,15 @@ const goSec=k=>{const el=secs()[k];if(el)el.scrollIntoView({behavior:'smooth',bl
 $('learn').addEventListener('click',e=>{const b=e.target.closest('[data-flag]');if(!b)return;const k=+b.dataset.flag;
  if(flags[day]&&flags[day].i===k)delete flags[day];else flags[day]={i:k,label:secLabel(secs()[k])};store.set('flags',flags);decorate();renderSession()});
 // The block at the top of the session card: timer choice and "continue where you left off".
+const KN={warm:'warm-up',test:'session test',adv:'advanced exam'};
 const placeHTML=()=>{let h='<div class="tbox">';
  h+=tmr?`<span>Session timer</span>${tmrHTML()}<button class="pill" data-tnew>New timer</button>`
   :`<span>Session length</span><button class="pill" data-tm="15">15 min</button><button class="pill" data-tm="30">30 min</button>`;
  h+='</div>';
  const q=qsave[day],f=flags[day],s=seen[day];
- if(q&&q.list)h+=`<div class="resume"><b>Continue where you left off</b><span>You stopped the ${q.kind==='warm'?'warm-up':'session test'} at question ${q.i+1} of ${q.list.length} (${q.score} right so far).</span><div class="row"><button class="play" data-resq>Continue the ${q.kind==='warm'?'warm-up':'test'}</button><button class="pill" data-resq0>Start it again</button></div></div>`;
+ if(q&&q.list)h+=`<div class="resume"><b>Continue where you left off</b><span>You stopped the ${KN[q.kind]} at question ${q.i+1} of ${q.list.length} (${q.score} right so far).</span><div class="row"><button class="play" data-resq>Continue the ${KN[q.kind]}</button><button class="pill" data-resq0>Start it again</button></div></div>`;
  else if(f||s)h+=`<div class="resume"><b>${f?'Your flagged place':'Where you were last time'}</b><span>${esc((f||s).label)}</span><div class="row"><button class="pill" data-gosec="${(f||s).i}">${FLAG_I}Go to my place</button></div></div>`;
  return h};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gosec]');if(g)goSec(+g.dataset.gosec);
- if(e.target.closest('[data-resq]')){const q=qsave[day];if(q.kind==='warm')runWarm(q);else runTest(q.list,q.pass,q)}
- if(e.target.closest('[data-resq0]')){const q=qsave[day];saveQ();if(q.kind==='warm')runWarm();else runTest(testList(DAYS[day-1][3]),q.pass)}});
+ if(e.target.closest('[data-resq]')){const q=qsave[day];if(q.kind==='warm')runWarm(q);else if(q.kind==='adv')runAdv(q.list,q);else runTest(q.list,q.pass,q)}
+ if(e.target.closest('[data-resq0]')){const q=qsave[day];saveQ();if(q.kind==='warm')runWarm();else if(q.kind==='adv')runAdv(advList(DAYS[day-1][3]));else runTest(testList(DAYS[day-1][3]),q.pass)}});

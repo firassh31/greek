@@ -1,6 +1,7 @@
 // Reusable card renderers: letters, pairs, rules, dialogues.
 /* =============== RENDERERS =============== */
-const varsHTML=(x,open)=>{const vs=V[x.U];return `<details ${open?'open':''}><summary>All the ways to read ${x.U} ${x.l} (${vs.length})</summary><ol class="vars">${vs.map(([s,en,ar,ex])=>`<li><span class="vs gk">${s}</span><div><p>${en}</p><p class="ar" lang="ar">${ar}</p>${ex.map(item).join('')}</div></li>`).join('')}</ol></details>`};
+// The letter's sounds are an interactive game: see js/vgame.js.
+const varsHTML=(x,open)=>vgHTML(x,open);
 const letterCard=(i,open)=>{const x=L[i];return `<div class="lc"><div class="lh"><div class="glyph gk">${x.U}<small>${x.l}${x.U==='Σ'?' ς':''}</small></div>
  <div style="flex:1;min-width:200px"><div class="nm">${spk(x.name,'','','letter name '+x.nameT)}${x.name} <span class="tr">· ${x.nameT}</span></div>
  <div class="snd peek"><b>Sound: ${x.s}</b><div class="en">${x.en}</div><div class="ar" lang="ar">${x.ar}</div></div></div></div>

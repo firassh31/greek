@@ -15,7 +15,7 @@ const G={
  var:(i,g)=>{const x=L[i],vs=V[x.U];let v=g&&vs.find(z=>z[3].some(e=>e.g===g)),w=v&&v[3].find(e=>e.g===g);if(!v){v=rnd(vs);w=rnd(v[3])}
   return{id:'var|'+i+'|'+w.g,ask:`How is ${x.U} ${x.l} read in this word?`,big:w.g,word:1,ans:v[0],opts:[...new Set(vs.map(z=>z[0]))].slice(0,4),say:w,li:i}}
 };
-const fromId=id=>{const [t,a,b]=id.split('|');if(t==='var')return G.var(+a,b);if(['ls','ln','hear'].includes(t))return G[t](+a);return G[t](a)};
+const fromId=id=>{const [t,a,b,c]=id.split('|');if(t==='var')return G.var(+a,b);if(['ls','ln','hear'].includes(t))return G[t](+a);return G[t](a,b,c)};
 const fixOpts=q=>{if(!q.opts.includes(q.ans))q.opts[0]=q.ans;q.opts=shuf([...new Set(q.opts)]);return q};
 
 /* mistakes bank: a wrong answer must be answered right twice to leave it */
@@ -32,13 +32,13 @@ const Quiz=(root,{list,gen,onEnd,onAns,resume,onProgress})=>{
   <div class="qcard"><div class="qtop"><span>${q.ask}</span><span>${n?`${i} / ${n}`:''}</span></div>
   <div class="big gk ${q.word?'word':''}">${q.big}</div>
   <button class="play" data-h>${SPK}Hear it</button>
-  <div class="opts ${one?'one':''}">${q.opts.map((o,k)=>`<button data-o="${esc(o)}"><span class="key" aria-hidden="true">${k+1}</span>${o}${q.lab&&q.lab[o]?`<span class="ar" lang="ar">${q.lab[o]}</span>`:''}</button>`).join('')}</div></div>
+  <div class="opts ${one?'one':''} ${q.gk?'gko':''}">${q.opts.map((o,k)=>`<button data-o="${esc(o)}"><span class="key" aria-hidden="true">${k+1}</span>${o}${q.lab&&q.lab[o]?`<span class="ar" lang="ar">${q.lab[o]}</span>`:''}</button>`).join('')}</div></div>
   <div class="qfoot" hidden><div class="fbm" aria-live="polite"></div><button class="play big" data-n>${n&&i>=n?'See result':'Continue'}</button></div>`;
   if(q.auto)setTimeout(()=>speak(q.say.g,'','',root.querySelector('[data-h]')),200)};
  const next=()=>{if(n&&i>=n){activeQ=null;onEnd(score,wrong)}else draw()};
  const pick=o=>{if(done)return;done=true;const ok=o.dataset.o===q.ans;if(ok)score++;else wrong.push({q,given:o.dataset.o});
   root.querySelectorAll('[data-o]').forEach(c=>{c.disabled=true;if(c.dataset.o===q.ans)c.classList.add('right')});if(!ok)o.classList.add('wrong');
-  if(q.reveal){const b=root.querySelector('.big');b.textContent=q.reveal;b.classList.add('word')}
+  if(q.reveal){const b=root.querySelector('.big');b.textContent=q.reveal;b.classList.add('word')}if(q.revealH)root.querySelector('.big').innerHTML=q.revealH;
   const f=root.querySelector('.qfoot');f.hidden=false;f.className='qfoot '+(ok?'ok':'bad');
   f.querySelector('.fbm').innerHTML=ok?'Σωστά! Correct!':`Correct answer: <b>${q.ans}</b>`;
   if(!ok)try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
@@ -54,12 +54,13 @@ document.addEventListener('keydown',e=>{if(!activeQ||!activeQ.root.isConnected||
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.tagName==='BUTTON'&&e.key==='Enter')return;if(activeQ.key(e.key))e.preventDefault()});
 
 /* what to study again for a wrong answer */
-const learnHTML=q=>{const [t,a,b]=q.id.split('|');
+const LEARN={};
+const learnHTML=q=>{const [t,a,b,c]=q.id.split('|');if(LEARN[t])return LEARN[t](a,b,c);
  if(['ls','ln','hear'].includes(t)){const x=L[+a];return `<div class="it peek">${spk(x.name,'','',x.nameT)}<div style="flex:1"><span class="w gk">${x.U} ${x.l}</span> <span class="w">${x.name}</span><span class="tr">${x.nameT}</span><div class="en">Sound “${x.s}”: ${x.en}</div><div class="ar" lang="ar">${x.ar}</div></div></div>${item(x.w)}`}
  if(t==='var'){const x=L[+a],v=V[x.U].find(z=>z[3].some(e=>e.g===b));return `<p><b>${x.U} ${x.l} → ${v[0]}</b> · ${v[1]}</p><p class="ar" lang="ar">${v[2]}</p>${v[3].map(item).join('')}`}
  if(t==='pair'){const c=CM[a];return `<p><b>${c[0]} → ${c[1]}</b> · ${c[2]}</p><p class="ar" lang="ar">${c[3]}</p>${c[4].map(item).join('')}`}
  return item(t==='mean'?MM[a]:WM[a])};
-const wrongList=wr=>{const seen=new Set;return wr.filter(w=>!seen.has(w.q.id)&&seen.add(w.q.id)).map(({q,given})=>`<div class="wr"><p class="note">${q.ask}</p><p><span class="gk" style="font-size:22px;font-weight:700">${q.reveal||q.big}</span> — you chose <s>${esc(given)}</s>, correct: <b>${q.ans}</b></p>${learnHTML(q)}</div>`).join('')};
+const wrongList=wr=>{const seen=new Set;return wr.filter(w=>!seen.has(w.q.id)&&seen.add(w.q.id)).map(({q,given})=>`<div class="wr"><p class="note">${q.ask}</p><p><span class="gk" style="font-size:22px;font-weight:700">${q.revealH||q.reveal||q.big}</span> — you chose <s>${esc(given)}</s>, correct: <b>${q.ans}</b></p>${learnHTML(q)}</div>`).join('')};
 
 /* question ids covering a day's material */
 const varIds=Ls=>(Ls||[]).filter(i=>V[L[i].U].length>1).flatMap(i=>V[L[i].U].map(v=>'var|'+i+'|'+v[3][0].g));

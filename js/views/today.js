@@ -12,7 +12,7 @@ const warmList=d=>{const m=sample(Object.keys(miss),4),y=sample(dayIds(DAYS[d-2]
 const STEP=(a,b,c)=>`<ol class="steps">${[['Warm-up review',a],['Study the lesson',b],['Session test',c]].map(([t,st])=>`<li class="${st}">${t}</li>`).join('')}</ol>`;
 const W1=()=>day>1?'ok':'skip';
 const renderDays=()=>{renderDaysH();const c=$('days').querySelector('[aria-pressed=true]');if(c)$('days').scrollLeft=c.offsetLeft-$('days').clientWidth/2+24};
-const renderDaysH=()=>$('days').innerHTML=DAYS.map((_,k)=>{const d=k+1;return `<button data-d="${d}" class="${passed[d]?'pass':''} ${unlocked(d)?'':'lock'}" aria-pressed="${d===day}" aria-label="Day ${d}${passed[d]?', passed':''}${unlocked(d)?'':', locked'}">${d}</button>`}).join('');
+const renderDaysH=()=>$('days').innerHTML=DAYS.map((_,k)=>{const d=k+1;return `<button data-d="${d}" class="${passed[d]?'pass':''} ${unlocked(d)?'':'lock'}" aria-pressed="${d===day}" aria-label="Day ${d}${passed[d]?', passed':''}${advP[d]?', advanced exam passed':''}${unlocked(d)?'':', locked'}">${d}${advP[d]?'<i class="star" aria-hidden="true">★</i>':''}</button>`}).join('');
 const renderDay=()=>{const [t,en,ar,s]=DAYS[day-1];renderDays();
  $('dayHd').innerHTML=`<h2><span class="num">Day ${day}</span> · ${t}</h2><p class="lead">${en}</p><p class="ar" lang="ar" style="color:var(--mute);font-size:17px">${ar}</p>${passed[day]?`<p class="note" style="color:var(--ok);font-weight:700">Passed with ${passed[day]} — you can move on or repeat it.</p>`:''}`;
  let h='';
@@ -39,7 +39,7 @@ const renderSession0=()=>{const s=DAYS[day-1][3],C=$('sess');setOP(day);const mc
   +`<div class="row"><button class="play big" id="startT">${pd?'Retake the test':'Start the test'}</button>${pd&&day<30?`<button class="pill" id="nextD">Go to Day ${day+1}</button>`:''}</div>`;
  $('startT').onclick=()=>runTest(testList(s),pass);const nd=$('nextD');if(nd)nd.onclick=()=>{setDay(day+1);scrollTo(0,0)}};
 // Wrap: timer + resume block on top, flags on the lesson cards.
-const renderSession=()=>{renderSession0();$('sess').insertAdjacentHTML('afterbegin',placeHTML());tTick();decorate()};
+const renderSession=()=>{renderSession0();$('sess').insertAdjacentHTML('afterbegin',placeHTML());if($('startT'))$('sess').insertAdjacentHTML('beforeend',advHTML());tTick();decorate()};
 const runWarm=res=>{if(!tmr)tStart();const list=res?res.list:warmList(day),R=openSheet('Warm-up review · Day '+day);if(!res)saveQ('warm',{list,i:0,score:0,wrong:[]});
  R.innerHTML=STEP('now','','')+'<div id="sq"></div>';
  Quiz($('sq'),{list,resume:res,onProgress:st=>saveQ('warm',{list,...st}),onEnd:(sc,wr)=>{saveQ();warm[day]=1;store.set('warm',warm);
