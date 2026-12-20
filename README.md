@@ -47,6 +47,8 @@ A day unlocks only when the day before it is passed. Grammar unlocks only after 
 ## What's in the app
 
 - **Today:** the daily lesson with its warm-up, study cards and session test.
+- **Session timer:** pick 15 or 30 minutes (default in Settings). It starts with the warm-up or test, shows in the top bar, pauses with one tap and pauses by itself when you leave the app. When time is up you can add 5 minutes or stop and keep your place.
+- **Saved place:** tap “I got here” under any lesson card to flag where you stopped; the app also remembers the furthest card you scrolled to. A half-done warm-up or test is saved after every answer, and “Continue where you left off” takes you back to the same question.
 - **Letters:** all 24 letters. Each one shows every way it can sound next to other letters, with examples you can hear. Γ, for example, has gh, y, g, ng and n.
 - **Pairs:** the letter pairs and reading rules.
 - **Talk:** six dialogues with “Play whole dialogue” and key-word tables.
@@ -75,6 +77,7 @@ Progress is saved on the device, in the browser's local storage.
 | 3 | Warm-up review of earlier lessons at the start of each day; 90% session test; study → drill → retake loop for wrong answers; mistake bank |
 | 4 | Phone app layout (bottom tab bar, settings sheet, full-screen tests), installable with an icon, works offline |
 | 5 | Code split into separate files; welcome screen; day streak, daily goal and stats card; quiz progress bar and feedback bar with Continue; keys 1–4 and Enter on a keyboard; letter details in a bottom sheet; backup and restore of progress; “new version” notice |
+| 6 | Session timer (15 or 30 min) with pause, +5 min when time is up; “I got here” flags on lesson cards; half-done warm-up or test saved after every answer and resumable |
 
 ## Next steps
 
@@ -105,6 +108,8 @@ js/content/             Course content: edit these to change or add lessons
   days.js               The 30-day plan
 js/speech.js            Greek voice + optional English or Arabic meaning
 js/progress.js          Letters mastered, days passed, streak, daily goal
+js/timer.js             15/30-minute session timer, pause, time-up notice
+js/place.js             Flags, last card seen, saved half-done quizzes
 js/ui.js                Card renderers (letter, pair, rule, dialogue)
 js/quiz.js              Question types, mistake bank, quiz engine
 js/views/               One file per tab: today, letters, talk, practice, grammar

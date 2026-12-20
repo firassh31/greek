@@ -23,5 +23,6 @@ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
  navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('toast').hidden=false})}}catch(e){}
 $('reload').onclick=()=>location.reload();
+$('tlenSel').value=String(tPref());$('tlenSel').onchange=e=>store.set('tlen',+e.target.value);
 if(!store.get('onb',0))showOnb();
 applyT();renderGrid();renderFocus();renderTalk();renderProg();route();

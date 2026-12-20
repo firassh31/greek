@@ -31,24 +31,26 @@ const closeSheet=()=>closeS('qsheet');
 $('qsheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===$('qsheet')){closeSheet();renderSession()}});
 $('setBtn').onclick=()=>openS('settings');
 const top0=el=>{el.scrollTop=0};
-const renderSession=()=>{const s=DAYS[day-1][3],C=$('sess');setOP(day);const mc=Object.keys(miss).length;
+const renderSession0=()=>{const s=DAYS[day-1][3],C=$('sess');setOP(day);const mc=Object.keys(miss).length;
  if(day>1&&!warm[day]){C.innerHTML=STEP('now','','')+`<h3>Step 1 · Warm-up review</h3><p class="note">Up to 10 questions on earlier lessons${mc?`, including your past mistakes (${mc} still to fix)`:''}. Wrong answers keep coming back until you get each one right twice.</p><button class="play big" id="startW">Start warm-up</button>`;
-  $('startW').onclick=runWarm;return}
+  $('startW').onclick=()=>runWarm();return}
  const n=testList(s).length,pass=passOf(s,n),pd=passed[day];
  C.innerHTML=STEP(W1(),pd?'ok':'now',pd?'ok':'')+(pd?`<h3>Day ${day} passed with ${pd}</h3><p class="note">Retake the test any time, or move on.</p>`:`<h3>Step 2 · Study the lesson below</h3><p class="note">Press every speaker and repeat out loud. Then take the test: ${n} questions, ${pass} right to pass (90%). If you score less, you study and drill your mistakes, then retake.</p>`)
   +`<div class="row"><button class="play big" id="startT">${pd?'Retake the test':'Start the test'}</button>${pd&&day<30?`<button class="pill" id="nextD">Go to Day ${day+1}</button>`:''}</div>`;
  $('startT').onclick=()=>runTest(testList(s),pass);const nd=$('nextD');if(nd)nd.onclick=()=>{setDay(day+1);scrollTo(0,0)}};
-const runWarm=()=>{const list=warmList(day),R=openSheet('Warm-up review · Day '+day);
+// Wrap: timer + resume block on top, flags on the lesson cards.
+const renderSession=()=>{renderSession0();$('sess').insertAdjacentHTML('afterbegin',placeHTML());tTick();decorate()};
+const runWarm=res=>{if(!tmr)tStart();const list=res?res.list:warmList(day),R=openSheet('Warm-up review · Day '+day);if(!res)saveQ('warm',{list,i:0,score:0,wrong:[]});
  R.innerHTML=STEP('now','','')+'<div id="sq"></div>';
- Quiz($('sq'),{list,onEnd:(sc,wr)=>{warm[day]=1;store.set('warm',warm);
+ Quiz($('sq'),{list,resume:res,onProgress:st=>saveQ('warm',{list,...st}),onEnd:(sc,wr)=>{saveQ();warm[day]=1;store.set('warm',warm);
   R.innerHTML=STEP('ok','now','')+`<div class="qcard"><div class="res"><big>${sc} / ${list.length}</big>Warm-up done.</div><button class="play" id="cont">Continue to today’s lesson</button></div>`+(wr.length?`<h3 style="margin-top:18px">Look at these again</h3>${wrongList(wr)}`:'');top0(R);
   $('cont').onclick=()=>{closeSheet();renderSession();$('dayHd').scrollIntoView({behavior:'smooth'})}}})};
-const runTest=(list,pass)=>{const R=openSheet('Session test · Day '+day),n=list.length;
+const runTest=(list,pass,res)=>{if(!tmr)tStart();const R=openSheet('Session test · Day '+day),n=list.length;if(!res)saveQ('test',{list,pass,i:0,score:0,wrong:[]});
  R.innerHTML=STEP(W1(),'ok','now')+`<p class="note">Pass mark: ${pass} of ${n}.</p><div id="sq"></div>`;
- Quiz($('sq'),{list,onEnd:(sc,wr)=>{top0(R);
-  if(sc>=pass){passed[day]=sc+' / '+n;store.set('days',passed);renderProg();renderDays();
-   R.innerHTML=STEP(W1(),'ok','ok')+`<div class="qcard"><div class="res"><big>${sc} / ${n}</big>Passed! Μπράβο!</div>${day<30?`<button class="play" id="goNext">Go to Day ${day+1}</button>`:'<p>You finished the month! Grammar opens once all 24 letters are mastered.</p>'}</div>`+(wr.length?`<h3 style="margin-top:18px">Your mistakes — they come back in the next warm-up</h3>${wrongList(wr)}`:'');
-   const g=$('goNext');if(g)g.onclick=()=>{closeSheet();setDay(day+1);scrollTo(0,0)}}
+ Quiz($('sq'),{list,resume:res,onProgress:st=>saveQ('test',{list,pass,...st}),onEnd:(sc,wr)=>{top0(R);saveQ();
+  if(sc>=pass){passed[day]=sc+' / '+n;store.set('days',passed);delete flags[day];store.set('flags',flags);renderProg();renderDays();
+   R.innerHTML=STEP(W1(),'ok','ok')+`<div class="qcard"><div class="res"><big>${sc} / ${n}</big>Passed! Μπράβο!${tmr?`<small class="tused">Session time: ${fmt(tUsed())}</small>`:''}</div>${day<30?`<button class="play" id="goNext">Go to Day ${day+1}</button>`:'<p>You finished the month! Grammar opens once all 24 letters are mastered.</p>'}</div>`+(wr.length?`<h3 style="margin-top:18px">Your mistakes — they come back in the next warm-up</h3>${wrongList(wr)}`:'');
+   tPause();const g=$('goNext');if(g)g.onclick=()=>{tStop();closeSheet();setDay(day+1);scrollTo(0,0)}}
   else{const ids=[...new Set(wr.map(w=>w.q.id))];
    R.innerHTML=STEP(W1(),'ok','now')+`<div class="qcard"><div class="res"><big>${sc} / ${n}</big>Not yet — you need ${pass}. Let’s fix what you missed.</div></div>
    <h3 style="margin-top:18px">Learn these again</h3><p class="note">Read each one, press the speaker and say it aloud.</p>${wrongList(wr)}

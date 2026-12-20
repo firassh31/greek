@@ -24,9 +24,11 @@
 <script defer src="js/content/days.js"></script>
 <script defer src="js/speech.js"></script>
 <script defer src="js/progress.js"></script>
+<script defer src="js/timer.js"></script>
 <script defer src="js/ui.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/views/today.js"></script>
+<script defer src="js/place.js"></script>
 <script defer src="js/views/letters.js"></script>
 <script defer src="js/views/talk.js"></script>
 <script defer src="js/views/practice.js"></script>
@@ -39,6 +41,7 @@
 <header class="appbar">
   <div class="abIn">
     <div class="brand"><span class="logo gk">Αα</span><div><b>Greek step by step</b><small>Day <span id="abDay">1</span> of 30</small></div></div>
+    <span data-tmr-slot></span>
     <span class="chip streak" title="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.7c.4 3-1 4.7-2.5 6.3C9.4 9.7 7.6 11.5 7.6 14.6a4.4 4.4 0 0 0 4.4 4.6 4.3 4.3 0 0 0 4.4-4.4c0-1.6-.7-2.8-1.6-3.8.1 1.5-.5 2.7-1.6 3.1.5-2.3-.4-4.4-1.6-5.8 3.8-.7 5.5 2.6 6.2 4.6.4-1.1.5-2.3.3-3.6C17.6 6 15.8 3.4 13.5 1.7zM12 23a8 8 0 0 1-8-8.2c0-2.2.8-4.1 2-5.6l.6 2.4C7.3 9 8.6 7.5 9.9 6.1 11.5 4.4 12.9 2.8 12.6 0c4 2 7.4 6.3 7.4 11.4V15a8 8 0 0 1-8 8z"/></svg><b id="stk">0</b></span>
     <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   </div>
@@ -48,6 +51,7 @@
 <div class="sheet" id="settings" hidden><div class="sheetIn" role="dialog" aria-label="Settings"><div class="shHd"><b>Settings</b><button class="iconbtn" data-close aria-label="Close">✕</button></div>
   <div class="shB setlist">
     <label class="chk">Slow voice <input type="checkbox" id="slow"></label>
+    <label class="chk">Session length <select id="tlenSel"><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
     <label class="chk">After the Greek, also read <select id="readMean"><option value="">Nothing</option><option value="en">English</option><option value="ar">Arabic</option></select></label>
     <label class="chk">Hide Latin spelling <input type="checkbox" id="hideTr"></label>
     <label class="chk">Hide English <input type="checkbox" id="hideEn"></label>
@@ -74,8 +78,9 @@
   <p class="note">No sound, or a strange accent? Add a Greek voice in your phone’s language or speech settings.</p>
   <button class="play big" id="onbGo" style="width:100%;margin-top:18px">Start learning</button>
 </div></div></div>
+<div class="toast" id="tup" hidden role="alert"><span>Time’s up! Your place is saved.</span> <button class="pill" id="tAdd5">+5 min</button><button class="pill" id="tEnd">Stop here</button></div>
 <div class="toast" id="toast" hidden role="status">A new version of the app is ready. <button class="pill" id="reload">Reload</button></div>
-<div class="sheet full" id="qsheet" hidden><div class="sheetIn" role="dialog" aria-labelledby="qsT"><div class="shHd"><b id="qsT"></b><button class="iconbtn" data-close aria-label="Close">✕</button></div><div class="shB" id="qsB"></div></div></div>
+<div class="sheet full" id="qsheet" hidden><div class="sheetIn" role="dialog" aria-labelledby="qsT"><div class="shHd"><b id="qsT"></b><span data-tmr-slot></span><button class="iconbtn" data-close aria-label="Close">✕</button></div><div class="shB" id="qsB"></div></div></div>
 <nav class="tabbar" aria-label="Sections">
   <a href="#today"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 2v2H4v18h16V4h-3V2h-2v2H9V2H7zm-1 8h12v10H6V10zm2 2v3h3v-3H8z"/></svg></span>Today</a>
   <a href="#letters"><span class="ti gk">Αα</span>Letters</a>

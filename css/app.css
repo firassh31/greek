@@ -255,3 +255,28 @@ footer{font-size:14px;color:var(--mute)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px)}
 .toast .pill{background:var(--coral);color:#fff;border:0}
 @media(prefers-reduced-motion:reduce){.opts button.right{animation:none}}
+
+/* ===== Session timer and saved place ===== */
+.tmr{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 4px 3px 10px;font-size:15px;white-space:nowrap;flex:none}
+.tmr .clk{width:16px;height:16px;fill:currentColor}
+.tmr .tt{font-variant-numeric:tabular-nums;min-width:3.2em}
+.tmr .tp{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:inherit;display:grid;place-items:center;padding:0}
+.tmr .tp svg{width:14px;height:14px;fill:currentColor}
+.tmr.paused .tt{opacity:.6}.tmr.low{background:#d9452c;color:#fff}
+.shHd .tmr,.tbox .tmr{background:var(--sea2);color:var(--ink)}.shHd .tmr .tp,.tbox .tmr .tp{background:var(--card)}
+.shHd .tmr.low,.tbox .tmr.low{background:#d9452c;color:#fff}
+.shHd{gap:8px}.shHd b{flex:1}
+.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.appbar .brand b{font-size:15px}.appbar .brand small{display:none}}
+.tbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tbox>span:first-child{font-weight:700;margin-right:4px}
+.resume{background:var(--sea2);border-left:5px solid var(--coral);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.resume b{display:block}.resume span{color:var(--mute);font-size:15px}
+.resume .pill svg,.flag svg{width:16px;height:16px;fill:currentColor;vertical-align:-3px;margin-right:6px}
+.flagrow{display:flex;justify-content:flex-end;margin-top:10px}
+.flag{min-height:40px;border-radius:20px;border:1px dashed var(--line);background:transparent;color:var(--mute);padding:0 14px;font-size:14px;font-weight:700}
+.flag.on{border:0;background:var(--coral);color:#fff}
+.flagged{outline:3px solid var(--coral);outline-offset:2px}
+.tused{display:block;font-size:15px;font-weight:500;margin-top:6px}
+#tup{gap:8px;flex-wrap:wrap;justify-content:center}
+#tup .pill{background:var(--card);color:var(--ink)}#tup #tAdd5{background:var(--coral);color:#fff}

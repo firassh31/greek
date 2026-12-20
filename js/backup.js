@@ -1,5 +1,5 @@
 // Backup and restore of everything saved on this device.
-const BK_KEYS=['ver','prog','days','miss','warm','act','day','cur','les','tog2','onb'];
+const BK_KEYS=['ver','prog','days','miss','warm','act','day','cur','les','tog2','onb','tmr','tlen','flags','seen','qsave'];
 const bkMsg=t=>{$('bkMsg').textContent=t};
 const backupJSON=()=>JSON.stringify({app:'greek-step-by-step',v:2,at:new Date().toISOString(),data:Object.fromEntries(BK_KEYS.map(k=>[k,store.get(k,null)]))});
 const restoreJSON=txt=>{txt=txt.trim();if(!txt.startsWith('{'))txt=decodeURIComponent(escape(atob(txt)));

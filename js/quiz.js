@@ -24,8 +24,8 @@ const missUpd=(id,ok)=>{if(!id)return;if(!ok)miss[id]=2;else if(miss[id]&&!--mis
 
 // One question at a time: progress bar, answer buttons (keys 1–4), feedback bar with Continue (Enter).
 let activeQ=null;
-const Quiz=(root,{list,gen,onEnd,onAns})=>{
- let i=0,score=0,q,done;const n=list?list.length:0,wrong=[];
+const Quiz=(root,{list,gen,onEnd,onAns,resume,onProgress})=>{
+ let i=resume?resume.i:0,score=resume?resume.score:0,q,done;const n=list?list.length:0,wrong=resume?resume.wrong.map(w=>({q:fromId(w.id),given:w.given})):[];
  const draw=()=>{q=fixOpts(list?fromId(list[i]):gen());done=false;i++;
   const one=!!q.lab||q.opts.some(o=>o.length>14);
   root.innerHTML=`${n?`<div class="qprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i-1}"><i style="width:${(i-1)/n*100}%"></i></div>`:''}
@@ -43,13 +43,13 @@ const Quiz=(root,{list,gen,onEnd,onAns})=>{
   f.querySelector('.fbm').innerHTML=ok?'Σωστά! Correct!':`Correct answer: <b>${q.ans}</b>`;
   if(!ok)try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
   const pb=root.querySelector('.qprog i');if(pb)pb.style.width=i/n*100+'%';
-  touch();credit(q.li,ok);missUpd(q.id,ok);renderProg();onAns&&onAns(ok);speak(q.say.g,q.say.en,q.say.ar);
+  touch();credit(q.li,ok);missUpd(q.id,ok);renderProg();onAns&&onAns(ok);onProgress&&onProgress({i,score,wrong:wrong.map(w=>({id:w.q.id,given:w.given}))});speak(q.say.g,q.say.en,q.say.ar);
   setTimeout(()=>f.querySelector('[data-n]').focus({preventScroll:true}),30);f.scrollIntoView({block:'nearest'})};
  root.onclick=e=>{const h=e.target.closest('[data-h]');if(h){speak(q.say.g,q.say.en,q.say.ar,h);return}
   if(e.target.closest('[data-n]')){next();return}const o=e.target.closest('[data-o]');if(o)pick(o)};
  activeQ={root,key:k=>{const os=root.querySelectorAll('[data-o]');if(done&&k==='Enter'){next();return true}
   if(!done&&/^[1-9]$/.test(k)&&os[k-1]){pick(os[k-1]);return true}return false}};
- draw()};
+ if(n&&i>=n){activeQ=null;setTimeout(()=>onEnd(score,wrong))}else draw()};
 document.addEventListener('keydown',e=>{if(!activeQ||!activeQ.root.isConnected||!activeQ.root.offsetParent)return;
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.tagName==='BUTTON'&&e.key==='Enter')return;if(activeQ.key(e.key))e.preventDefault()});
 
