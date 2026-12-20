@@ -312,3 +312,26 @@ mark{background:color-mix(in srgb,var(--coral) 28%,transparent);color:inherit;bo
 .advok{color:var(--ok);font-weight:700}
 .days button{position:relative}.days .star{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:13px;color:#f4b400;text-shadow:0 0 2px var(--card)}
 .opts.gko button{font-size:26px;font-family:"GFS Didot",Commissioner,serif}
+
+/* ===== Tap to reveal ===== */
+.gw,[data-tipl],[data-tipc],[data-tipv]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gw{text-decoration:underline dotted color-mix(in srgb,var(--sea) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:5px;border-radius:6px}
+.gw.tipon,[data-tipl].tipon,[data-tipc].tipon,[data-tipv].tipon{background:color-mix(in srgb,#ffd166 45%,transparent)}
+.compact .it .tr,.compact .it .mean,.compact .snd .en,.compact .snd .ar,.compact .combo .d,
+.compact .bub .tr,.compact .bub .en,.compact .bub .ar,.compact .vars li>div>p{display:none}
+.compact .peek.show .tr{display:inline}.compact .peek.show .mean{display:flex}
+.compact .bub.peek.show .tr,.compact .bub.peek.show .en,.compact .bub.peek.show .ar{display:block}
+.compact .vtable :is(th,td):nth-child(n+3){display:none}
+.compact .wr .it .tr{display:inline}.compact .wr .it .mean{display:flex}
+.compact .snd{padding:8px 12px}
+.compact .lh .glyph::after{content:"tap";font:600 12px Commissioner,sans-serif;color:var(--mute);align-self:flex-start;margin-left:4px;letter-spacing:.05em}
+.tip{position:fixed;z-index:3000;max-width:min(330px,calc(100vw - 16px));min-width:200px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgb(0 0 0/.22);padding:12px 40px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.tip p{margin:0}.tiph{display:flex;gap:10px;align-items:center}.tiph .spk{flex:none}
+.tipg{font-size:24px;font-weight:800;line-height:1.15}
+.tipt{color:var(--sea);font-weight:700;font-size:17px}
+.tipm{display:flex;flex-direction:column;gap:2px;font-size:15px}.tipm .ar{color:var(--mute)}
+.tipl{border-top:1px solid var(--line);padding-top:6px}.tipl small{color:var(--mute);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.tipn{font-size:13px;color:var(--mute)}
+.tipx{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:999px;border:0;background:var(--sea2);font-size:18px;line-height:1}
+.opts.gko button{font-size:22px}
+.bigar{display:block;text-align:center;font-size:.6em;direction:rtl}

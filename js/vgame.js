@@ -5,7 +5,7 @@ const base=s=>[...s].map(bch).join('');
 // Where the sound's letters are in a word: {i, n, s} (s as written, lower case).
 const findSp=(g,keys)=>{const b=base(g);for(const k of keys){const kb=base(k),i=b.indexOf(kb);if(i>=0)return{i,n:kb.length,s:g.slice(i,i+kb.length).toLowerCase()}}return{i:0,n:0,s:keys[0]}};
 const hl=(g,m)=>esc(g.slice(0,m.i))+'<mark>'+esc(g.slice(m.i,m.i+m.n))+'</mark>'+esc(g.slice(m.i+m.n));
-const itemHL=(w,m)=>item(w).replace(`<span class="w">${w.g}</span>`,`<span class="w">${hl(w.g,m)}</span>`);
+const itemHL=(w,m)=>item(w,hl(w.g,m));
 const LU=U=>L.findIndex(x=>x.U===U);
 // One "which letters make this sound" question, shared by the game and the advanced exam.
 const spQ=(U,k,e)=>{const v=V[U][k],vk=VK[U][k],w=v[3][e]||v[3][0],m=findSp(w.g,vk.k),ans=m.s;
@@ -16,7 +16,7 @@ const vgCount=U=>{const n=V[U].length,d=(vgDone[U]||[]).length;return d>=n?'✓ 
 const vgBody=(U,k,m,e)=>{const vs=V[U],n=vs.length,dn=vgDone[U]||[],x=L[LU(U)];
  if(k==null){k=vs.findIndex((_,j)=>!dn.includes(j));m=k<0?'done':'show';if(k<0)k=0}
  const dots=`<div class="vgdots">${vs.map((v,j)=>`<button data-vk="${j}" class="${dn.includes(j)?'ok':''} ${j===k&&(m==='show'||m==='try')?'cur':''}" aria-label="Way ${j+1}: ${esc(v[0])}${dn.includes(j)?', learned':''}">${dn.includes(j)?'✓':j+1}</button>`).join('')}<button class="vgl" data-vlist aria-pressed="${m==='list'}">See all</button></div>`;
- if(m==='list')return dots+`<ol class="vars">${vs.map(([s,en,ar,ex],j)=>`<li><span class="vs gk">${s}</span><div><p>${en}</p><p class="ar" lang="ar">${ar}</p>${ex.map(w=>itemHL(w,findSp(w.g,VK[U][j].k))).join('')}</div></li>`).join('')}</ol><div class="row"><button class="pill" data-vk="0">Back to the game</button></div>`;
+ if(m==='list')return dots+`<ol class="vars">${vs.map(([s,en,ar,ex],j)=>`<li><span class="vs gk" tabindex="0" role="button" data-tipv="${U}|${j}">${s}</span><div><p>${en}</p><p class="ar" lang="ar">${ar}</p>${ex.map(w=>itemHL(w,findSp(w.g,VK[U][j].k))).join('')}</div></li>`).join('')}</ol><div class="row"><button class="pill" data-vk="0">Back to the game</button></div>`;
  if(m==='done')return dots+`<div class="vgcard done"><p class="vgbig" aria-hidden="true">★</p><p><b>You found all ${n} way${n>1?'s':''} to read ${U} ${x.l}.</b></p><p class="ar" lang="ar">أحسنت! عرفت كل طرق قراءة هذا الحرف.</p><div class="row"><button class="play" data-vagain>Play again</button><button class="pill" data-vlist>See all ways</button></div></div>`;
  const v=vs[k],snd=VK[U][k].s||v[0];
  if(m==='show')return dots+`<div class="vgcard"><p class="vgk">Way ${k+1} of ${n} · look and listen</p><div class="vgsnd"><span class="vs gk">${snd}</span><div><p>${v[1]}</p><p class="ar" lang="ar">${v[2]}</p></div></div>${v[3].map(w=>itemHL(w,findSp(w.g,VK[U][k].k))).join('')}<p class="note">The <mark>marked letters</mark> make the sound. Press the speakers, then find them yourself.</p><p class="note ar" lang="ar">الحروف المظلّلة هي التي تصنع الصوت. استمع، ثم جرّب بنفسك.</p><button class="play" data-vtry="${k}">Now you try →</button></div>`;

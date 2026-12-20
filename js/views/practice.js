@@ -6,7 +6,7 @@ const pracGen=()=>{OP=ALLL;const wl=()=>rnd(ALLL.flatMap(i=>Array(mastered(i)?1:
  if(mode==='miss'&&mk.length)return fromId(rnd(mk));
  if(mode==='ln'||mode==='hear')return G[mode](wl());
  if(mode==='var')return G.var(rnd(ALLL.filter(i=>V[L[i].U].length>1)));
- if(mode==='adv'){const b=advBank({L:ALLL});return fromId(Math.random()<.7?rnd(b.sp):rnd(b.same))}
+ if(mode==='adv')return fromId(advRandom());
  if(mode==='pair')return G.pair(rnd(CALL)[0]);if(mode==='word')return G.word(rnd(ALLW).g);if(mode==='mean')return G.mean(rnd(ALLM).g);return G.ls(wl())};
 const startPrac=()=>{const mc=Object.keys(miss).length;$('modes').innerHTML=MODES.map(([k,n])=>`<button class="pill" data-m="${k}" aria-pressed="${k===mode}">${n}${k==='miss'?` (${mc})`:''}</button>`).join('');
  if(mode==='miss'&&!mc){$('pracQuiz').innerHTML='<div class="qcard"><div class="res">No mistakes to fix right now. Well done!</div></div>';return}

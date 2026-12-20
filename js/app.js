@@ -1,7 +1,7 @@
 // Settings, routing between tabs and start-up.
 /* =============== TOGGLES + ROUTER =============== */
-const TG=['slow','hideTr','hideEn','hideAr'];
-const applyT=()=>{document.body.classList.toggle('hideT',$('hideTr').checked);document.body.classList.toggle('hideE',$('hideEn').checked);document.body.classList.toggle('hideA',$('hideAr').checked);
+const TG=['slow','hideTr','hideEn','hideAr','inlineAll'];
+const applyT=()=>{document.body.classList.toggle('hideT',$('hideTr').checked);document.body.classList.toggle('hideE',$('hideEn').checked);document.body.classList.toggle('hideA',$('hideAr').checked);document.body.classList.toggle('compact',!$('inlineAll').checked);
  store.set('tog2',{c:TG.map(i=>$(i).checked),m:$('readMean').value});pickVoices()};
 const tg=store.get('tog2',{c:[],m:''});TG.forEach((i,k)=>$(i).checked=!!tg.c[k]);$('readMean').value=tg.m||'';
 [...TG,'readMean'].forEach(i=>$(i).addEventListener('change',applyT));

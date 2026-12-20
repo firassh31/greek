@@ -29,6 +29,7 @@
 <script defer src="js/ui.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/vgame.js"></script>
+<script defer src="js/tips.js"></script>
 <script defer src="js/adv.js"></script>
 <script defer src="js/views/today.js"></script>
 <script defer src="js/place.js"></script>
@@ -56,6 +57,7 @@
     <label class="chk">Slow voice <input type="checkbox" id="slow"></label>
     <label class="chk">Session length <select id="tlenSel"><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
     <label class="chk">After the Greek, also read <select id="readMean"><option value="">Nothing</option><option value="en">English</option><option value="ar">Arabic</option></select></label>
+    <label class="chk">Also write the Latin and meanings under words <input type="checkbox" id="inlineAll"></label>
     <label class="chk">Hide Latin spelling <input type="checkbox" id="hideTr"></label>
     <label class="chk">Hide English <input type="checkbox" id="hideEn"></label>
     <label class="chk">Hide Arabic <input type="checkbox" id="hideAr"></label>
@@ -135,7 +137,7 @@
 
 <section data-view="talk" class="band"><div class="wrap">
   <h2>Basic conversations</h2>
-  <p class="lead">Press the speaker beside a line to hear it. To test yourself, hide the Latin spelling, English or Arabic at the top, then tap a line to show it again.</p>
+  <p class="lead">Press the speaker to hear a line. Tap any Greek word to see how it is said in Latin letters, what it means in English and Arabic, and the whole line.</p><p class="ar" lang="ar" style="color:var(--mute)">اضغط على أي كلمة يونانية لترى نطقها بالحروف اللاتينية ومعناها بالإنجليزية والعربية.</p>
   <div class="talk">
     <div class="lessons" id="lessons"></div>
     <div id="talkBody"></div>

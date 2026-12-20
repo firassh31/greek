@@ -51,7 +51,8 @@ A day unlocks only when the day before it is passed. Grammar unlocks only after 
 - **Saved place:** tap “I got here” under any lesson card to flag where you stopped; the app also remembers the furthest card you scrolled to. A half-done warm-up or test is saved after every answer, and “Continue where you left off” takes you back to the same question.
 - **Letters:** all 24 letters. Each one shows every way it can sound next to other letters, with examples you can hear. Γ, for example, has gh, y, g, ng and n.
 - **Ways-to-read game:** for each letter, “All the ways to read” is a game. You see one way first: the sound, the rule in English and Arabic, and words with the letters that make the sound marked. Then you try: find which letters make that sound in a word. A miss shows it again and goes into your mistakes. Dots show which ways you have learned; “See all” lists them at once.
-- **Advanced exam:** every letter and letter-pair day has an optional extra exam of 10 tricky questions: which letters make a sound inside a real word (γ is the “n” in έλεγχος, σ is the “z” in κόσμος) and which spellings sound the same (αι = ε, οι = η, ξ = κσ). 90% to pass; a passed day gets a ★. Practice also has an “Advanced: tricky sounds” mode.
+- **Tap to reveal:** tap any Greek word (in lessons, dialogues and tables) to see its Latin spelling and its meaning in English and Arabic; in a dialogue you also get the whole line. Tap a big letter for its name and sound in English and Arabic, a letter pair for its sound and rule, and a sound badge for its rule. The pages stay short: the Latin and meanings are no longer written under every word (turn “Also write the Latin and meanings under words” on in Settings to bring them back).
+- **Advanced exam:** every letter and letter-pair day has an optional extra exam of 20 tricky questions of 9 kinds: which letters make a sound in a word (γ is the “n” in έλεγχος), spellings that sound the same (αι = ε), odd one out, listen and spell, fix the spelling, μπ/ντ/γκ at the start or in the middle, letters said together or apart (και / τσάι / καΐκι), where the stress is, and words that join (τον πατέρα = “tom batéra”). 18 of 20 to pass; a passed day gets a ★. Practice has an “Advanced: tricky sounds” mode with all of them.
 - **Pairs:** the letter pairs and reading rules.
 - **Talk:** six dialogues with “Play whole dialogue” and key-word tables.
 - **Practice:** endless quizzes in 8 modes:
@@ -81,6 +82,7 @@ Progress is saved on the device, in the browser's local storage.
 | 5 | Code split into separate files; welcome screen; day streak, daily goal and stats card; quiz progress bar and feedback bar with Continue; keys 1–4 and Enter on a keyboard; letter details in a bottom sheet; backup and restore of progress; “new version” notice |
 | 6 | Session timer (15 or 30 min) with pause, +5 min when time is up; “I got here” flags on lesson cards; half-done warm-up or test saved after every answer and resumable |
 | 7 | “All the ways to read” is now a show-then-try game with marked letters; optional ★ Advanced exam on every letter and letter-pair day; Advanced practice mode |
+| 8 | Tap any word, letter, pair or sound badge for its Latin, English and Arabic; explanations moved off the page into those taps; Advanced exam now 20 questions of 9 kinds |
 
 ## Next steps
 
@@ -117,6 +119,7 @@ js/place.js             Flags, last card seen, saved half-done quizzes
 js/ui.js                Card renderers (letter, pair, rule, dialogue)
 js/quiz.js              Question types, mistake bank, quiz engine
 js/vgame.js             The “All the ways to read” game
+js/tips.js              Tap to reveal: Latin, meanings, letter and pair notes
 js/adv.js               Advanced exam questions and screen
 js/views/               One file per tab: today, letters, talk, practice, grammar
 js/backup.js            Save / restore progress (file or code)

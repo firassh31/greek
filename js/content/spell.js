@@ -50,3 +50,22 @@ const SAME=[
  ['Which letters write this sound?','h — خ','χ',['κ','γ','η']],
  ['Which letters write this sound?','e — as in bed','αι',['ει','οι','η']]
 ];
+// Words that join: a final ν changes the next word's first sound. [phrase, how it is said, wrong readings, EN, AR]
+const JOIN=[
+ ['τον πατέρα','tom batéra',['ton patéra','tom patéra','ton batéra'],'the father','الأبَ'],
+ ['τον καφέ','ton gafé',['ton kafé','tong kafé','tom gafé'],'the coffee','القهوةَ'],
+ ['δεν τρώω','dhen dróo',['dhen tróo','dhem dróo','then tróo'],'I don’t eat','لا آكل'],
+ ['την πόλη','tim bóli',['tin póli','tim póli','tin bóli'],'the city','المدينةَ'],
+ ['τον παππού','tom babú',['ton papú','tom papú','ton babú'],'grandpa','الجدَّ'],
+ ['δεν πειράζει','dhem birázi',['dhen pirázi','dhem pirázi','dhen birázi'],'it doesn’t matter','لا يهم'],
+ ['δεν καταλαβαίνω','dhen gatalavéno',['dhen katalavéno','dheng katalavéno','dhem gatalavéno'],'I don’t understand','لا أفهم'],
+ ['δεν ξέρω','dhen gzéro',['dhen kséro','dhen zéro','dheng kséro'],'I don’t know','لا أعرف'],
+ ['την τσάντα','tin dzánda',['tin tsánda','tin tsánta','tim dzánda'],'the bag','الحقيبةَ'],
+ ['δεν θέλω','dhen thélo',['dhen dhélo','dhem thélo','dhen délo'],'I don’t want (θ does not change)','لا أريد (θ لا تتغير)'],
+ ['δεν πίνω','dhem bíno',['dhen píno','dhem píno','dhen bíno'],'I don’t drink','لا أشرب'],
+ ['τον ψαρά','tom bzará',['ton psará','tom psará','ton bsará'],'the fisherman','الصيادَ']
+];
+// Sounds for "odd one out": [label, how it shows in the Latin spelling, letters that look like they make it but may not]
+const SOUNDS={ee:['“ee” — ي طويلة',/i/,'ιυ'],e:['“e” — إِ',/e/,'ε'],o:['“o”',/o/,'ο'],u:['“oo” — و',/u/,'υ'],v:['“v” — ڤ',/v/,'υ'],
+ b:['“b” — ب',/b/,'βπ'],d:['“d” — د',/d(?![hz])/,'δτ'],z:['“z” — ز',/(?<!d)z/,'σ'],th:['“th” — ث',/th/,'δτ'],dh:['“dh” — ذ',/dh/,'θ'],
+ gh:['“gh” — غ',/gh/,'γ'],f:['“f” — ف',/f/,'υπ'],ks:['“ks”',/ks/,'κχ'],ps:['“ps”',/ps/,'πσ'],ts:['“ts”',/ts/,'τζ'],h:['“h” — خ',/(?<![tdg])h/,'ηκ']};
